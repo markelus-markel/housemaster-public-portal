@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Housemaster — Портал заботы о доме</title>
+<title>Housemaster — House Stewardship Portal</title>
 <meta name="description" content="Housemaster: общественный портал культуры ответственного попечения о многоквартирном доме.">
 
 <!--
@@ -77,25 +77,6 @@
   Interface Library являются кандидатами дизайн-системы, а не готовыми
   production-модулями (см. принцип честности портала, раздел
   "Portal Philosophy").
-  ====================================================================
-  MVP Build · Public Language Pass (RU UX pass над этой же сборкой).
-  Это не Iteration 0.4 и не новая архитектура — точечный проход по
-  пользовательскому слою файла index_mvp.html (этот файл сохранён без
-  изменений, результат записан отдельно в index_mvp_ru.html):
-  — Добавлен один новый блок-рубрикатор "Что вы хотите сделать?" после
-    Hero (#quickstart, 6 карточек-ссылок на уже существующие якоря
-    #symptoms / #house / #roles / #ai-guide / #roof-mvp / #academy).
-  — Видимые подписи навигации и eyebrow-заголовки разделов переведены
-    на русский (id якорей и href не менялись).
-  — Карточки ROOF Knowledge Units, узлы Living Knowledge Graph Preview
-    и верхняя статус-плашка переведены по словарю, технические коды
-    (ROOF-L2-001, KU-ROOF-001, L1/L2/L3 и т.п.) сохранены.
-  — Раздел Housemaster Interface Library помечен как служебный для
-    команды проекта; в меню переименован в "Для команды"; его
-    внутренние ярлыки (STABLE/PROTOTYPE/Ontology source/Used in и т.п.)
-    оставлены без перевода как внутренняя, не пользовательская часть.
-  — Новые домены, AI-агенты, медиаформаты, уровни зрелости или разделы
-    онтологии не добавлялись.
   ====================================================================
 -->
 
@@ -343,25 +324,6 @@
     color: rgba(248,245,239,.4);
     text-align:center; margin-top:10px;
   }
-
-  /* ---------- Quickstart Rubricator (RU UX pass, MVP Build · Public Language Pass) ---------- */
-  .rubric-grid{
-    display:grid; grid-template-columns: repeat(3, 1fr); gap:1px;
-    background: var(--line-on-light); border:1px solid var(--line-on-light); margin-top:40px;
-  }
-  .rubric-card{
-    background: var(--paper); padding:26px 24px; display:flex; flex-direction:column; gap:10px;
-    text-decoration:none; color:inherit;
-    transition: background .2s var(--ease), transform .15s var(--ease);
-  }
-  .rubric-card:hover{ background:#fff; transform: translateY(-2px); }
-  .rubric-card h4{ font-family:var(--font-display); font-size:17px; margin:0; }
-  .rubric-card p{ font-size:14px; color:var(--ink-soft); margin:0; }
-  .rubric-card .go{
-    font-family: var(--font-mono); font-size:12px; letter-spacing:.05em;
-    color: var(--stewardship-green); margin-top:auto; padding-top:10px;
-  }
-  @media (max-width: 880px){ .rubric-grid{ grid-template-columns: 1fr; } }
 
   /* ---------- Charter ---------- */
   .charter-grid{
@@ -854,6 +816,105 @@
     .context-panel{ left:14px; right:14px; bottom:14px; max-width:none; }
   }
 
+
+  /* ===================== PHASE 0 — Data Layer ===================== */
+  .sla-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-family:var(--font-mono); font-size:11.5px; }
+  .sla-item{ display:flex; flex-direction:column; gap:2px; }
+  .sla-item .sla-lbl{ font-size:9px; letter-spacing:.07em; text-transform:uppercase; color:rgba(248,245,239,.42); }
+  .sla-item .sla-val{ color:var(--gold-bright); font-weight:600; }
+  .on-light .sla-item .sla-val{ color:#7a5510; }
+  .on-light .sla-item .sla-lbl{ color:var(--ink-soft); }
+
+  .checklist-block{ margin-top:20px; }
+  .cl-item{ display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-bottom:1px solid rgba(248,245,239,.1); font-size:13px; color:rgba(248,245,239,.82); }
+  .cl-item:last-child{ border-bottom:none; }
+  .cl-item .cl-code{ font-family:var(--font-mono); font-size:10px; color:var(--gold); flex-shrink:0; width:96px; padding-top:1px; }
+
+  .def-panel{
+    margin-top:26px; display:none;
+    background:#fff; border:1px solid var(--line-on-light);
+    border-left:4px solid var(--gold); padding:24px 26px;
+  }
+  .def-panel.show{ display:block; animation:fadein .3s var(--ease); }
+  .def-panel .card-kind{ font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; opacity:.65; display:block; margin-bottom:8px; }
+  .def-panel h4{ font-family:var(--font-display); font-size:18px; margin:0 0 14px; color:var(--ink); }
+  .def-panel .def-row{ font-size:14px; margin-bottom:12px; color:var(--ink); }
+  .def-panel .def-row b{ font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--stewardship-green); display:block; margin-bottom:4px; font-weight:600; }
+  .def-panel ul{ margin:4px 0 0 16px; padding:0; }
+  .def-panel ul li{ font-size:13.5px; margin-bottom:3px; color:var(--ink-soft); }
+  .def-panel .def-source{ font-size:12px; color:var(--ink-soft); margin-top:14px; border-top:1px solid var(--line-on-light); padding-top:12px; }
+  .severity-badge{ font-family:var(--font-mono); font-size:10.5px; padding:2px 8px; border-radius:999px; display:inline-block; vertical-align:2px; margin-left:6px; }
+  .severity-badge.l2{ background:rgba(217,165,60,.16); color:#8a6212; border:1px solid rgba(217,165,60,.3); }
+  .severity-badge.l3{ background:rgba(155,59,51,.13); color:var(--danger); border:1px solid rgba(155,59,51,.3); }
+  .gallery-card.ku-btn{ cursor:pointer; }
+  .gallery-card.ku-btn:hover{ border-color:var(--deep-blue); transform:translateY(-2px); }
+  .gallery-card.ku-active{ outline:2px solid var(--deep-blue); outline-offset:1px; }
+  .emrg-code{ background:rgba(155,59,51,.13) !important; color:var(--danger) !important; }
+
+
+  /* ===================== v1.0 — NAV GROUPS / UX / ACADEMY / KU TABS ===================== */
+  .nav-sep{ width:1px; height:14px; background:rgba(248,245,239,.2); flex-shrink:0; align-self:center; }
+  #back-top{
+    position:fixed; bottom:72px; left:20px; z-index:1000;
+    width:40px; height:40px; border-radius:50%;
+    background:var(--stewardship-green); color:#fff; border:none; cursor:pointer;
+    font-size:18px; line-height:40px; text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.22);
+    opacity:0; pointer-events:none; transition:opacity .25s var(--ease), transform .2s var(--ease);
+  }
+  #back-top.visible{ opacity:1; pointer-events:auto; }
+  #back-top:hover{ transform:translateY(-2px); }
+
+  /* FIX: карточки ролей — светлый фон внутри тёмной секции, текст был невидим */
+  .role-card, .role-card h4, .role-card .row{ color:var(--ink); }
+  .role-card .row b{ color:var(--stewardship-green); }
+
+  .domain-card[data-domain="EMRG"]{ grid-column:1 / -1; border-color:rgba(155,59,51,.3); background:rgba(155,59,51,.03); }
+  .domain-card[data-domain="EMRG"]:hover{ border-color:var(--danger); }
+
+  .ku-tab-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:18px 0 14px; }
+  .ku-tab{
+    background:rgba(248,245,239,.07); color:rgba(248,245,239,.6);
+    border:1px solid rgba(248,245,239,.18); border-radius:2px;
+    padding:7px 14px; font-size:12.5px; font-family:var(--font-mono); letter-spacing:.04em;
+    cursor:pointer; transition:background .15s, color .15s, border-color .15s;
+  }
+  .ku-tab:hover{ color:var(--paper); border-color:rgba(248,245,239,.4); }
+  .ku-tab.active{ background:var(--stewardship-green); color:#fff; border-color:var(--stewardship-green); }
+  #ku-domain-meta{ font-size:12.5px; color:rgba(248,245,239,.5); margin-bottom:18px; font-family:var(--font-mono); min-height:1.4em; }
+
+  .academy-lesson{ border:1px solid var(--line-on-light); background:#fff; }
+  summary.lesson-hd{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:18px 20px; cursor:pointer; list-style:none; }
+  summary.lesson-hd::-webkit-details-marker{ display:none; }
+  summary.lesson-hd::after{ content:"\25B8"; margin-left:auto; font-size:12px; color:var(--ink-soft); }
+  details[open] > summary.lesson-hd::after{ content:"\25BE"; }
+  .lesson-hd h4{ margin:0; font-size:17px; }
+  .lesson-num{ font-family:var(--font-mono); font-size:11px; color:var(--stewardship-green); }
+  .lesson-meta{ font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); }
+  .lesson-bd{ padding:4px 20px 22px; border-top:1px solid var(--line-on-light); }
+  .lesson-bd p{ font-size:14px; color:var(--ink-soft); }
+  .resp-grid{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .resp-btn{ background:var(--paper-dim); border:1px solid var(--line-on-light); padding:9px 14px; border-radius:4px; cursor:pointer; font-size:13.5px; font-family:var(--font-body); }
+  .resp-btn:hover{ border-color:var(--deep-blue); }
+  .resp-btn.osi{ background:rgba(84,118,92,.12); border-color:rgba(84,118,92,.4); color:var(--stewardship-green); font-weight:600; }
+  .resp-btn.sobst{ background:rgba(63,160,214,.1); border-color:rgba(63,160,214,.4); color:var(--deep-blue); font-weight:600; }
+  .resp-answer{ margin-top:16px; display:none; border-left:3px solid var(--stewardship-green); padding:13px 16px; font-size:14px; background:var(--paper); }
+  .resp-answer.show{ display:block; }
+  .resp-answer.sobst{ border-left-color:var(--sky-blue); }
+  .resp-answer .who{ font-family:var(--font-mono); font-size:11px; letter-spacing:.07em; font-weight:700; display:block; margin-bottom:5px; }
+  .resp-answer.osi .who{ color:var(--stewardship-green); }
+  .resp-answer.sobst .who{ color:var(--deep-blue); }
+  .level-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+  .level-card{ border-radius:4px; padding:16px 14px; display:flex; flex-direction:column; gap:7px; font-size:13.5px; }
+  .level-card.l1{ background:rgba(84,118,92,.08); border:1px solid rgba(84,118,92,.3); }
+  .level-card.l2{ background:rgba(217,165,60,.09); border:1px solid rgba(217,165,60,.3); }
+  .level-card.l3{ background:rgba(155,59,51,.07); border:1px solid rgba(155,59,51,.25); }
+  .level-card .lc-badge{ font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:.06em; }
+  .level-card .lc-title{ font-weight:600; font-size:15px; }
+  .level-card .lc-sla{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); }
+  .level-card .lc-ex{ font-size:13px; color:var(--ink-soft); }
+  @media (max-width: 760px){ .level-grid{ grid-template-columns:1fr; } }
+
   /* ===================== 9. RESPONSIVE ===================== */
   /* ---------- Responsive ---------- */
   @media (max-width: 980px){
@@ -895,28 +956,26 @@
   <div class="nav-inner">
     <div class="brand"><span class="mark">№0</span> Housemaster</div>
     <nav class="links" id="primary-nav" aria-label="Разделы портала">
-      <a href="#stewardship">Забота о доме</a>
-      <a href="#journey">Путь</a>
+      <a href="#stewardship">Хартия</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a href="#house">Дом</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a href="#symptoms">Симптомы</a>
-      <a href="#ai-guide">Помощник</a>
-      <a href="#roles">Роли</a>
-      <a href="#commons">Опыт домов</a>
-      <a href="#graph">Карта знаний</a>
-      <a href="#roof-mvp">Кровля</a>
-      <a href="#library">Для команды</a>
-      <a href="#academy">Обучение</a>
-      <a href="#media">Видео</a>
-      <a href="#partners">Партнёры</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#academy">Знание</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#commons">Сообщество</a>
     </nav>
   </div>
 </header>
 
+<button id="back-top" aria-label="Наверх" title="Наверх">↑</button>
+
 <!-- ================= VERSION / PROTOTYPE NOTICE ================= -->
 <div class="version-notice" role="note">
   <div class="wrap version-notice-inner">
-    <span class="version-tag">MVP · Кровля подключена как первый раздел знаний</span>
-    <span class="version-text">Это минимальная рабочая сборка. Она показывает первую связку между порталом, разделом знаний по кровле и будущими материалами для жителей. Часть блоков пока демонстрационные.</span>
+    <span class="version-tag">Iteration 1.0 · Навигация из 5 групп + Коммутатор + KU по 10 доменам + Academy</span>
+    <span class="version-text">Меню — 5 онтологических слоёв. Выбор домена, симптома и вкладки KU синхронизируется через единый dispatch(). 30+ карточек дефектов (Том IV). Два урока Academy (Том I).</span>
   </div>
 </div>
 
@@ -924,7 +983,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Портал заботы о доме · Семей, Абайская область</p>
+      <p class="eyebrow">House Stewardship Portal · Семей, Абайская область</p>
       <h1>Ваш дом — часть капитала вашей семьи.</h1>
       <p class="lede">Каждый день дом стареет. Вопрос не в том, потребуется ли ему внимание.
       Вопрос в том, станет ли это внимание своевременным, совместным и профессиональным.</p>
@@ -938,7 +997,7 @@
       <div class="trust-strip">
         <span>Стандарт разработан совместно с КГУ «Семей Тәртіп»</span>
         <span>·</span>
-        <span>Разработан с учётом требований системы ОСИ Республики Казахстан</span>
+        <span>Применяется в системе ОСИ Республики Казахстан</span>
         <span>·</span>
         <span>Учитывает климат региона: от −35°C до +40°C</span>
       </div>
@@ -1075,56 +1134,10 @@
 
 <div class="divider" style="background:rgba(248,245,239,.14)"></div>
 
-<!-- ================= 1B. QUICK START / RUBRICATOR (RU UX pass, MVP Build · Public Language Pass) =================
-     Не новый архитектурный слой — компактный гид входа из шести карточек,
-     каждая ведёт на уже существующий якорь портала. -->
-<section class="pad-sm on-light" id="quickstart" aria-label="Быстрый вход — выбор ситуации">
-  <div class="wrap">
-    <p class="eyebrow">С чего начать</p>
-    <h2 style="font-size:clamp(22px,2.6vw,30px);">Что вы хотите сделать?</h2>
-    <p class="lede" style="margin-top:4px;">Выберите ближайшую ситуацию — портал откроет нужный раздел.</p>
-
-    <div class="rubric-grid" role="list" aria-label="Сценарии входа">
-      <a class="rubric-card" href="#symptoms" role="listitem">
-        <h4>Я заметил проблему</h4>
-        <p>Пятно, запах, холод, вода, искрение или трещина.</p>
-        <span class="go">Перейти →</span>
-      </a>
-      <a class="rubric-card" href="#house" role="listitem">
-        <h4>Хочу понять свой дом</h4>
-        <p>Посмотреть, из каких инженерных систем состоит многоквартирный дом.</p>
-        <span class="go">Перейти →</span>
-      </a>
-      <a class="rubric-card" href="#roles" role="listitem">
-        <h4>Я председатель ОСИ</h4>
-        <p>Понять роли, документы, акты и подготовку решений.</p>
-        <span class="go">Перейти →</span>
-      </a>
-      <a class="rubric-card" href="#ai-guide" role="listitem">
-        <h4>Готовим дом к зиме</h4>
-        <p>Понять, какие системы нужно проверить до холодов.</p>
-        <span class="go">Перейти →</span>
-      </a>
-      <a class="rubric-card" href="#roof-mvp" role="listitem">
-        <h4>Проверить кровлю</h4>
-        <p>Пятна на потолке, наледь, воронки, протечки и первые безопасные действия.</p>
-        <span class="go">Перейти →</span>
-      </a>
-      <a class="rubric-card" href="#academy" role="listitem">
-        <h4>Пройти короткий урок</h4>
-        <p>Начать с простого объяснения без технического языка.</p>
-        <span class="go">Перейти →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<div class="divider" style="background:rgba(27,29,32,.12)"></div>
-
 <!-- ================= 2. CHARTER PREVIEW ================= -->
 <section class="pad on-light" id="stewardship">
   <div class="wrap">
-    <p class="eyebrow">Хартия заботы о доме</p>
+    <p class="eyebrow">House Stewardship Charter</p>
     <h2>Культура ответственного попечения о доме</h2>
     <p class="lede">House Stewardship — культура ответственного попечения о многоквартирном доме
     как общем семейном, общественном и национальном капитале. Ниже — восемь из пятнадцати принципов Хартии,
@@ -1171,7 +1184,7 @@
 <!-- ================= 3. PORTAL JOURNEY ================= -->
 <section class="pad on-dark" id="journey">
   <div class="wrap">
-    <p class="eyebrow">Путь жителя</p>
+    <p class="eyebrow">Portal Journey</p>
     <h2>Путешествие, а не меню</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">Посетитель проходит не разделы сайта, а последовательность состояний понимания —
     и может вернуться на любой следующий этап жизни своего дома.</p>
@@ -1211,6 +1224,7 @@
         <button class="domain-card" data-domain="CMNA" aria-expanded="false" aria-controls="domain-detail"><span class="code">CMNA</span><span class="name">Подъезд / МОП<small>двери, доводчики, окна</small></span></button>
         <button class="domain-card" data-domain="LIFT" aria-expanded="false" aria-controls="domain-detail"><span class="code">LIFT</span><span class="name">Лифт<small>ТО, освидетельствование</small></span></button>
         <button class="domain-card" data-domain="YARD" aria-expanded="false" aria-controls="domain-detail"><span class="code">YARD</span><span class="name">Двор<small>асфальт, освещение, площадки</small></span></button>
+        <button class="domain-card" data-domain="EMRG" aria-expanded="false" aria-controls="domain-detail"><span class="code emrg-code">EMRG</span><span class="name">Аварийные ситуации<small>прорыв, газ, обесточивание</small></span></button>
       </div>
 
       <aside class="domain-detail" id="domain-detail" aria-live="polite">
@@ -1226,7 +1240,7 @@
 <!-- ================= 5. SYMPTOM NAVIGATOR ================= -->
 <section class="pad on-graphite" id="symptoms" aria-label="Диагностический навигатор по симптомам">
   <div class="wrap">
-    <p class="eyebrow">Навигатор по симптомам</p>
+    <p class="eyebrow">Diagnostic Navigator</p>
     <h2>Что вы заметили?</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">Симптом — это не диагноз. Выберите то, что вы видите —
     мы поможем понять, что это значит, какой первый шаг безопасен, и откроем соответствующий домен в карте дома выше.</p>
@@ -1245,9 +1259,9 @@
 </section>
 
 <!-- ================= 5B. AI STEWARDSHIP GUIDE ================= -->
-<section class="pad on-light" id="ai-guide" aria-label="Помощник по дому">
+<section class="pad on-light" id="ai-guide" aria-label="AI Stewardship Guide">
   <div class="wrap">
-    <p class="eyebrow">Помощник по дому</p>
+    <p class="eyebrow">AI Stewardship Guide</p>
     <h2>Не chat. Не chatbot. Guide.</h2>
     <p class="lede">AI Assistant не принимает решения за человека. Он помогает понять домен, сформулировать вопрос,
     найти безопасный следующий шаг и подготовиться к разговору с хаузмастером или ОСИ. Выберите, что вы хотите сделать.</p>
@@ -1262,14 +1276,14 @@
     </div>
 
     <div class="ai-guide-answer agent-card" id="ai-guide-answer" aria-live="polite"></div>
-    <p class="ai-guide-disclaimer">Помощник по дому в этой версии — навигационная демонстрация, а не работающий ассистент: ответы заранее заданы для шести намерений и показывают форму будущего интерфейса. <!-- PLACEHOLDER --></p>
+    <p class="ai-guide-disclaimer">AI Stewardship Guide в этой версии — навигационная демонстрация, а не работающий ассистент: ответы заранее заданы для шести намерений и показывают форму будущего интерфейса. <!-- PLACEHOLDER --></p>
   </div>
 </section>
 
 <!-- ================= 6. BEHAVIORAL LOOP ================= -->
 <section class="pad on-light">
   <div class="wrap">
-    <p class="eyebrow">Цепочка действий</p>
+    <p class="eyebrow">HBOS · Behavioral Chain</p>
     <h2>Один цикл для всех ролей дома</h2>
     <p class="lede">Житель, заметивший пятно на потолке, и хаузмастер, выполняющий сезонный осмотр,
     проходят одну и ту же последовательность — различается только исполнитель и инструмент.</p>
@@ -1346,7 +1360,7 @@
 <!-- ================= 8. COMMONS PREVIEW ================= -->
 <section class="pad on-graphite" id="commons">
   <div class="wrap">
-    <p class="eyebrow">Опыт домов</p>
+    <p class="eyebrow">Housemaster Commons</p>
     <h2>Пространство, где опыт домов становится знанием</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">Commons — не форум, а Knowledge Engine: цикл, в котором
     разовый случай конкретного дома проходит проверку и становится частью стандарта для всех домов.</p>
@@ -1382,7 +1396,7 @@
 
     <div class="divider" style="margin:56px 0 40px; background:rgba(248,245,239,.14)"></div>
 
-    <p class="eyebrow">Что появится в разделе «Опыт домов»</p>
+    <p class="eyebrow">What the Commons will contain</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Шесть будущих модулей — уже на своих местах</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:640px;">Ни один из модулей ниже не работает в этой версии.
     Каждый показывает статус, пример содержимого и то, как именно он обновит граф знаний, когда появится.</p>
@@ -1431,17 +1445,63 @@
 <!-- ================= 9. ACADEMY PREVIEW ================= -->
 <section class="pad on-light" id="academy">
   <div class="wrap">
-    <p class="eyebrow">Обучение</p>
+    <p class="eyebrow">Academy · Learning Interface</p>
     <h2>Чем больше вы понимаете дом — тем меньше в нём неожиданностей</h2>
-    <p class="lede">Academy переводит интерес в компетенцию — от первого мини-урока для жителя до подготовки сертифицированного хаузмастера.</p>
+    <p class="lede">Два рабочих урока из Тома I. Остальные модули — честно отмечены как план.</p>
 
+    <details class="academy-lesson reveal" id="lesson-1">
+      <summary class="lesson-hd">
+        <span class="lesson-num">Урок 01</span>
+        <h4>Кто за что отвечает в вашем доме</h4>
+        <span class="status-badge stable">STABLE</span>
+        <span class="lesson-meta">Том I · Гл. 1.3 · ~5 мин</span>
+      </summary>
+      <div class="lesson-bd">
+        <p>Нажмите на элемент дома — увидите, кто за него отвечает: ОСИ (общее имущество) или собственник квартиры.</p>
+        <div class="resp-grid" id="resp-grid">
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Кровля — общее имущество МКД. Осмотр, ремонт и капитальный ремонт — зона ОСИ. Житель сообщает о симптоме (пятно на потолке), но не чинит кровлю сам.">Кровля</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Межпанельные швы — наружные ограждающие конструкции, общее имущество. Герметизацию организует ОСИ.">Межпанельные швы</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Подвал, вводы инженерных сетей и фундамент — общее имущество. Осмотр и устранение подтоплений — ответственность ОСИ.">Подвал и вводы труб</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Стояки отопления, ХВС, ГВС и канализации до первого запорного устройства — общее имущество. Обслуживает ОСИ.">Стояки до первого вентиля</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Лифт — общее имущество. ТО и техническое освидетельствование организует ОСИ через лифтовую организацию.">Лифт</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Двор, проезды, детская площадка, освещение двора — общее имущество, содержание лежит на ОСИ.">Придомовая территория</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="Лестничные клетки, двери подъезда, окна МОП, освещение МОП — общее имущество. Заявку подаёт житель, устраняет ОСИ.">Подъезды и МОП</button>
+          <button class="resp-btn" type="button" data-who="osi" data-explain="ОДПУ (тепло, вода, электроэнергия) — общее имущество. Поверка и обслуживание — зона ОСИ.">Общедомовой прибор учёта</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Разводка труб от первого запорного вентиля внутри квартиры — личное имущество собственника.">Разводка внутри квартиры</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Окна и остекление балкона внутри квартиры — личное имущество собственника. Окна на лестничной клетке — общее.">Окна в квартире</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Входная дверь квартиры и её замок — зона собственника.">Входная дверь квартиры</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Счётчики воды и электроэнергии в квартире (ИПУ) — личное имущество. Поверка и замена — за счёт собственника.">Индивидуальный прибор учёта</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Электропроводка после этажного щитка и розетки внутри квартиры — зона собственника. Сам этажный щиток — общее имущество.">Электропроводка в квартире</button>
+          <button class="resp-btn" type="button" data-who="sobst" data-explain="Радиатор до отсекающих кранов — зона собственника, если кран есть. Если радиатор подключён без запорной арматуры, обратитесь к хаузмастеру: граница ответственности определяется по первому запорному устройству.">Радиаторы (батареи)</button>
+        </div>
+        <div class="resp-answer" id="resp-answer" aria-live="polite"></div>
+      </div>
+    </details>
+
+    <details class="academy-lesson reveal" id="lesson-2" style="margin-top:14px;">
+      <summary class="lesson-hd">
+        <span class="lesson-num">Урок 02</span>
+        <h4>Что делать, если вы заметили проблему</h4>
+        <span class="status-badge stable">STABLE</span>
+        <span class="lesson-meta">Том I · Гл. 1.4 · ~4 мин</span>
+      </summary>
+      <div class="lesson-bd">
+        <p>Любая проблема получает один из трёх уровней. Уровень определяет, как быстро реагирует хаузмастер.</p>
+        <div class="level-grid">
+          <div class="level-card l1"><span class="lc-badge">L1 · ПЛАНОВЫЙ</span><span class="lc-title">Наблюдать и планировать</span><span class="lc-sla">выезд 5–10 р.д. · устранение до 30 дн.</span><span class="lc-ex">Пример: трещина в шве без динамики, неисправный доводчик.</span></div>
+          <div class="level-card l2"><span class="lc-badge">L2 · СРОЧНЫЙ</span><span class="lc-title">Требует внимания</span><span class="lc-sla">выезд 24 ч · устранение 7–14 дн.</span><span class="lc-ex">Пример: пятно на потолке, холодный стояк, засор канализации.</span></div>
+          <div class="level-card l3"><span class="lc-badge">L3 · АВАРИЙНЫЙ</span><span class="lc-title">Угроза жизни или имуществу</span><span class="lc-sla">реакция 1–2 ч · немедленно</span><span class="lc-ex">Пример: дым и искры, прорыв ГВС, запах газа (104).</span></div>
+        </div>
+        <a href="#symptoms" class="btn btn-ghost-light">Открыть навигатор симптомов →</a>
+      </div>
+    </details>
+
+    <p class="eyebrow" style="margin-top:36px;">Планируемые модули</p>
     <div class="academy-list">
-      <div class="academy-item reveal"><span class="ic">01</span><div><h4>Короткие уроки</h4><p>Микрообучение по одному домену или одному действию — без регистрации, без обещания готового курса.</p></div></div>
-      <div class="academy-item reveal"><span class="ic">02</span><div><h4>Симуляторы осмотра</h4><p>Учебные сценарии «что вы увидите на месте» для будущих хаузмастеров. <!-- PLACEHOLDER --></p></div></div>
-      <div class="academy-item reveal"><span class="ic">03</span><div><h4>Подготовка хаузмастеров</h4><p>Трек компетенций от House Explorer до Senior Hausmaster, с подтверждением на каждом шаге.</p></div></div>
-      <div class="academy-item reveal"><span class="ic">04</span><div><h4>Трек для жителей</h4><p>Базовое понимание дома: что общее, что личное, что считается симптомом.</p></div></div>
-      <div class="academy-item reveal"><span class="ic">05</span><div><h4>Трек для молодёжи</h4><p>Раннее знакомство с культурой House Stewardship — игровые и образовательные форматы. <!-- PLACEHOLDER --></p></div></div>
-      <div class="academy-item reveal"><span class="ic">06</span><div><h4>Подготовка к собранию ОСИ</h4><p>Короткий модуль для совета дома перед обсуждением капитального ремонта.</p></div></div>
+      <div class="academy-item reveal"><span class="ic">03</span><div><h4>Симуляторы осмотра</h4><p>Учебные сценарии «что вы увидите на месте» для будущих хаузмастеров. <span class="status-badge placeholder">PLACEHOLDER</span></p></div></div>
+      <div class="academy-item reveal"><span class="ic">04</span><div><h4>Подготовка хаузмастеров</h4><p>Трек компетенций от House Explorer до Senior Hausmaster. <span class="status-badge placeholder">PLACEHOLDER</span></p></div></div>
+      <div class="academy-item reveal"><span class="ic">05</span><div><h4>Трек для молодёжи</h4><p>Игровые и образовательные форматы House Stewardship. <span class="status-badge future-module">FUTURE MODULE</span></p></div></div>
+      <div class="academy-item reveal"><span class="ic">06</span><div><h4>Подготовка к собранию ОСИ</h4><p>Короткий модуль перед обсуждением капитального ремонта. <span class="status-badge placeholder">PLACEHOLDER</span></p></div></div>
     </div>
   </div>
 </section>
@@ -1449,7 +1509,7 @@
 <!-- ================= 10. MEDIA FACTORY PREVIEW ================= -->
 <section class="pad on-dark" id="media">
   <div class="wrap">
-    <p class="eyebrow">Видео и памятки</p>
+    <p class="eyebrow">Media Factory</p>
     <h2>Знание, которое возвращается вопросом</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">Knowledge Graph питает короткие форматы для разных платформ;
     вопросы, которые там возникают, возвращаются в Commons и снова уточняют граф знаний.</p>
@@ -1470,7 +1530,7 @@
       <span class="platform-chip">VK / OK — региональные сообщества</span>
       <span class="platform-chip">X — профессиональный дискурс</span>
     </div>
-    <p class="tip" style="margin-top:24px;">Раздел показывает направление развития, а не готовую медиа-сетку, и рассматривается как дополнение к существующим каналам просвещения по вопросам ЖКХ, а не как отдельный параллельный канал. <!-- PLACEHOLDER --></p>
+    <p class="tip" style="margin-top:24px;">Раздел показывает направление развития, а не готовую медиа-сетку. <!-- PLACEHOLDER --></p>
   </div>
 </section>
 
@@ -1489,37 +1549,35 @@
       <span class="partner-chip">КГУ «Семей Тәртіп»</span>
       <span class="partner-chip">Сервисные организации</span>
     </div>
-    <p class="tip" style="margin-top:24px;">Портал и его функции для ОСИ дополняют, а не заменяют существующие государственные цифровые сервисы в сфере ЖКХ и не претендуют на их функции регистрации или голосования. <!-- PLACEHOLDER --></p>
   </div>
 </section>
 
 <!-- ================= 11B. LIVING KNOWLEDGE GRAPH PREVIEW ================= -->
-<section class="pad on-light" id="graph" aria-label="Карта знаний">
+<section class="pad on-light" id="graph" aria-label="Living Knowledge Graph Preview">
   <div class="wrap">
-    <p class="eyebrow">Карта знаний</p>
+    <p class="eyebrow">Living Knowledge Graph · Preview</p>
     <h2>Не база данных. Демонстрация связи.</h2>
     <p class="lede">Это не настоящий граф знаний — это визуальная демонстрация того, как связаны тринадцать сущностей,
     через которые проходит любой дефект дома, от здания целиком до его финансового следа. Нажмите на узел.</p>
 
     <div class="kg-grid" id="kg-grid" role="group" aria-label="Тринадцать узлов графа знаний">
-      <button class="kg-node knowledge-card" data-node="building" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">01</span><span class="kn-name">Дом <small style="opacity:.55;font-weight:400;">(Building)</small></span></button>
-      <button class="kg-node knowledge-card" data-node="domain" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">02</span><span class="kn-name">Система дома <small style="opacity:.55;font-weight:400;">(Domain)</small></span></button>
-      <button class="kg-node knowledge-card" data-node="system" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">03</span><span class="kn-name">Подсистема <small style="opacity:.55;font-weight:400;">(System)</small></span></button>
-      <button class="kg-node knowledge-card" data-node="component" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">04</span><span class="kn-name">Элемент <small style="opacity:.55;font-weight:400;">(Component)</small></span></button>
-      <button class="kg-node knowledge-card" data-node="condition" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">05</span><span class="kn-name">Состояние <small style="opacity:.55;font-weight:400;">(Condition)</small></span></button>
-      <button class="kg-node case-card" data-node="symptom" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">06</span><span class="kn-name">Симптом <small style="opacity:.55;font-weight:400;">(Symptom)</small></span></button>
-      <button class="kg-node case-card" data-node="defect" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">07</span><span class="kn-name">Дефект <small style="opacity:.55;font-weight:400;">(Defect)</small></span></button>
-      <button class="kg-node artifact-card" data-node="inspection" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">08</span><span class="kn-name">Осмотр <small style="opacity:.55;font-weight:400;">(Inspection)</small></span></button>
-      <button class="kg-node artifact-card" data-node="evidence" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">09</span><span class="kn-name">Подтверждение <small style="opacity:.55;font-weight:400;">(Evidence)</small></span></button>
-      <button class="kg-node artifact-card" data-node="act" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">10</span><span class="kn-name">Акт <small style="opacity:.55;font-weight:400;">(Act)</small></span></button>
-      <button class="kg-node sop-card" data-node="risk" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">11</span><span class="kn-name">Риск <small style="opacity:.55;font-weight:400;">(Risk)</small></span></button>
-      <button class="kg-node sop-card" data-node="capex" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">12</span><span class="kn-name">Капитальное решение <small style="opacity:.55;font-weight:400;">(CAPEX)</small></span></button>
-      <button class="kg-node agent-card" data-node="value" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">13</span><span class="kn-name">Стоимость <small style="opacity:.55;font-weight:400;">(Value)</small></span></button>
+      <button class="kg-node knowledge-card" data-node="building" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">01</span><span class="kn-name">Building</span></button>
+      <button class="kg-node knowledge-card" data-node="domain" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">02</span><span class="kn-name">Domain</span></button>
+      <button class="kg-node knowledge-card" data-node="system" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">03</span><span class="kn-name">System</span></button>
+      <button class="kg-node knowledge-card" data-node="component" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">04</span><span class="kn-name">Component</span></button>
+      <button class="kg-node knowledge-card" data-node="condition" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">05</span><span class="kn-name">Condition</span></button>
+      <button class="kg-node case-card" data-node="symptom" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">06</span><span class="kn-name">Symptom</span></button>
+      <button class="kg-node case-card" data-node="defect" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">07</span><span class="kn-name">Defect</span></button>
+      <button class="kg-node artifact-card" data-node="inspection" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">08</span><span class="kn-name">Inspection</span></button>
+      <button class="kg-node artifact-card" data-node="evidence" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">09</span><span class="kn-name">Evidence</span></button>
+      <button class="kg-node artifact-card" data-node="act" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">10</span><span class="kn-name">Act</span></button>
+      <button class="kg-node sop-card" data-node="risk" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">11</span><span class="kn-name">Risk</span></button>
+      <button class="kg-node sop-card" data-node="capex" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">12</span><span class="kn-name">CAPEX</span></button>
+      <button class="kg-node agent-card" data-node="value" aria-expanded="false" aria-controls="kg-detail"><span class="kn-i">13</span><span class="kn-name">Value</span></button>
     </div>
 
     <div class="kg-detail" id="kg-detail" aria-live="polite"></div>
-    <p class="kg-note">Дом → Система → Элемент → Симптом → Дефект → Осмотр → Фото/замер → Акт → Риск → Решение → Стоимость — один и тот же путь для любого дефекта, независимо от домена.
-    <!-- Полная техническая цепочка: Building → Domain → System → Component → Condition → Symptom → Defect → Inspection → Evidence → Act → Risk → CAPEX → Value --></p>
+    <p class="kg-note">Building → Domain → System → Component → Condition → Symptom → Defect → Inspection → Evidence → Act → Risk → CAPEX → Value — один и тот же путь для любого дефекта, независимо от домена.</p>
   </div>
 </section>
 
@@ -1528,152 +1586,85 @@
      Не новый архитектурный слой — статическая демонстрация уже описанных
      сущностей (Domain, Defect, Severity, SOP, Media) из существующей
      онтологии и из HOUSEMASTER_ROOF_KNOWLEDGE_CORPUS_V1.0.md. -->
-<section class="pad on-dark" id="roof-mvp" aria-label="Кровля — рабочий цикл знаний">
+<section class="pad on-dark" id="roof-mvp" aria-label="ROOF MVP Knowledge Loop">
   <div class="wrap">
 
     <!-- ---- First Canonical Corpus ---- -->
-    <p class="eyebrow">Первый раздел знаний</p>
+    <p class="eyebrow">First Canonical Corpus</p>
     <h2>ROOF Knowledge Corpus v1.0 — Reference Canonical Corpus №001</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">ROOF Knowledge Corpus v1.0 — первый производственный корпус знаний Housemaster
     и эталонный шаблон для всех последующих доменов.</p>
 
     <div class="chain-row" aria-hidden="true">
-      <span class="cs">Домен: ROOF</span><span class="ar">·</span>
-      <span class="cs">Статус: <span class="status-badge stable" style="vertical-align:1px;">ГОТОВО К ИСПОЛЬЗОВАНИЮ</span></span>
+      <span class="cs">Domain: ROOF</span><span class="ar">·</span>
+      <span class="cs">Status: <span class="status-badge stable" style="vertical-align:1px;">PRODUCTION-READY</span></span>
     </div>
     <p style="font-size:14px;color:rgba(248,245,239,.65); max-width:680px; margin-top:14px;">
-    Роль: эталон для HEAT, BASE, WATR, SEWR, ELEC, FACD, CMNA, LIFT, YARD — каждый следующий доменный корпус
+    Role: эталон для HEAT, BASE, WATR, SEWR, ELEC, FACD, CMNA, LIFT, YARD — каждый следующий доменный корпус
     строится по тому же шаблону, пока практика не докажет необходимость отклонения (см. Controlled Evolution Note ниже).</p>
 
     <div class="btn-row">
-      <a href="#roof-units" class="btn btn-ghost-dark">Открыть карточки знаний по кровле</a>
-      <a href="#media-pack" class="btn btn-ghost-dark">Открыть набор материалов</a>
-      <a href="#corpus-template" class="btn btn-ghost-dark">Открыть Шаблон раздела знаний</a>
+      <a href="#roof-units" class="btn btn-ghost-dark">Открыть ROOF Units</a>
+      <a href="#media-pack" class="btn btn-ghost-dark">Открыть Media MVP Pack</a>
+      <a href="#corpus-template" class="btn btn-ghost-dark">Открыть Corpus Template</a>
     </div>
 
     <div class="divider" style="margin:52px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- ---- Corpus Template Preview ---- -->
-    <p class="eyebrow" id="corpus-template" style="margin-top:40px;">Шаблон раздела знаний</p>
+    <p class="eyebrow" id="corpus-template" style="margin-top:40px;">Corpus Template</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">18 разделов — единый шаблон для любого домена</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">Все следующие доменные корпуса должны строиться по этой структуре,
     если практика не докажет необходимость отклонения.</p>
 
     <div class="map-list">
-      <div class="map-item"><b>1.</b><span class="arr">·</span> Обзор домена</div>
-      <div class="map-item"><b>2.</b><span class="arr">·</span> Границы домена</div>
-      <div class="map-item"><b>3.</b><span class="arr">·</span> Системы</div>
-      <div class="map-item"><b>4.</b><span class="arr">·</span> Компоненты</div>
-      <div class="map-item"><b>5.</b><span class="arr">·</span> Типичные симптомы</div>
-      <div class="map-item"><b>6.</b><span class="arr">·</span> Типичные дефекты</div>
-      <div class="map-item"><b>7.</b><span class="arr">·</span> Чек-лист осмотра</div>
-      <div class="map-item"><b>8.</b><span class="arr">·</span> Подтверждение (фото / замер)</div>
-      <div class="map-item"><b>9.</b><span class="arr">·</span> Акт осмотра</div>
+      <div class="map-item"><b>1.</b><span class="arr">·</span> Domain Overview</div>
+      <div class="map-item"><b>2.</b><span class="arr">·</span> Boundary</div>
+      <div class="map-item"><b>3.</b><span class="arr">·</span> Systems</div>
+      <div class="map-item"><b>4.</b><span class="arr">·</span> Components</div>
+      <div class="map-item"><b>5.</b><span class="arr">·</span> Typical Symptoms</div>
+      <div class="map-item"><b>6.</b><span class="arr">·</span> Typical Defects</div>
+      <div class="map-item"><b>7.</b><span class="arr">·</span> Inspection Checklist</div>
+      <div class="map-item"><b>8.</b><span class="arr">·</span> Evidence</div>
+      <div class="map-item"><b>9.</b><span class="arr">·</span> Inspection Act</div>
       <div class="map-item"><b>10.</b><span class="arr">·</span> SOP</div>
-      <div class="map-item"><b>11.</b><span class="arr">·</span> Безопасность</div>
-      <div class="map-item"><b>12.</b><span class="arr">·</span> Частые ошибки</div>
-      <div class="map-item"><b>13.</b><span class="arr">·</span> Сигналы к капремонту</div>
-      <div class="map-item"><b>14.</b><span class="arr">·</span> Обучение</div>
-      <div class="map-item"><b>15.</b><span class="arr">·</span> Видео и памятки</div>
-      <div class="map-item"><b>16.</b><span class="arr">·</span> Помощник</div>
-      <div class="map-item"><b>17.</b><span class="arr">·</span> Хранилище знаний</div>
-      <div class="map-item"><b>18.</b><span class="arr">·</span> Связь с картой знаний</div>
+      <div class="map-item"><b>11.</b><span class="arr">·</span> Safety</div>
+      <div class="map-item"><b>12.</b><span class="arr">·</span> Common Mistakes</div>
+      <div class="map-item"><b>13.</b><span class="arr">·</span> CAPEX Signals</div>
+      <div class="map-item"><b>14.</b><span class="arr">·</span> Academy</div>
+      <div class="map-item"><b>15.</b><span class="arr">·</span> Media</div>
+      <div class="map-item"><b>16.</b><span class="arr">·</span> AI</div>
+      <div class="map-item"><b>17.</b><span class="arr">·</span> Knowledge Repository</div>
+      <div class="map-item"><b>18.</b><span class="arr">·</span> Knowledge Graph Mapping</div>
     </div>
 
     <div class="divider" style="margin:52px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- ---- ROOF MVP Knowledge Units ---- -->
-    <p class="eyebrow" id="roof-units" style="margin-top:40px;">Карточки знаний по кровле</p>
-    <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">10 Knowledge Units — от симптома до источника в Corpus</h3>
+    <p class="eyebrow" id="roof-units" style="margin-top:40px;">ROOF MVP Knowledge Units</p>
+    <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Knowledge Units — от симптома до источника в Corpus</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">Каждый Unit — это одна связка симптом → вероятный дефект → severity → безопасное действие → раздел Corpus → статус для медиа.</p>
 
-    <div class="gallery-grid" role="list" aria-label="ROOF Knowledge Units 001–010">
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-001</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Пятно на потолке верхнего этажа</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-001 / ROOF-L2-007</p>
-        <p class="gc-example">Первый безопасный шаг: фото + сообщение хаузмастеру / ОСИ</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 8, 10</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-002</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Наледь и сосульки</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-003</p>
-        <p class="gc-example">Первый безопасный шаг: не сбивать самостоятельно, сообщить хаузмастеру / ОСИ</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 11</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-003</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Стоячая вода на кровле</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-005</p>
-        <p class="gc-example">Первый безопасный шаг: фото спустя 48 часов после осадков, сообщить хаузмастеру</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 8</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-004</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Засор воронки</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-004</p>
-        <p class="gc-example">Первый безопасный шаг: сообщить хаузмастеру, не прочищать самостоятельно</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 10</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-005</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Разрыв рулонного покрытия</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-002</p>
-        <p class="gc-example">Первый безопасный шаг: фото повреждённого участка с предметом-масштабом</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 8</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-006</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Мокрый чердак</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-006</p>
-        <p class="gc-example">Первый безопасный шаг: сообщить о влажном утеплителе, нужна инструментальная проверка</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 8</p>
-        <span class="status-badge stable">Готово для ролика</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-007</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Нарушение примыкания</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-007</p>
-        <p class="gc-example">Первый безопасный шаг: фото примыкания и точки протечки внутри помещения</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 9</p>
-        <span class="status-badge prototype">В работе</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-008</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Повреждённое ограждение</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-008</p>
-        <p class="gc-example">Первый безопасный шаг: не приближаться к повреждённому участку, сообщить хаузмастеру</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 11</p>
-        <span class="status-badge prototype">В работе</span>
-      </div>
-      <div class="gallery-card case-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-009</h4><span class="pill l2">L2 · требует внимания</span></div>
-        <p class="gc-row"><b>Симптом</b>Неисправный люк</p>
-        <p class="gc-row"><b>Возможная причина</b>ROOF-L2-009</p>
-        <p class="gc-example">Первый безопасный шаг: не пользоваться люком, сообщить ОСИ</p>
-        <p class="gc-row"><b>Источник</b>Sections 5, 6, 10</p>
-        <span class="status-badge placeholder">Будет позже</span>
-      </div>
-      <div class="gallery-card sop-card reveal" role="listitem">
-        <div class="gc-head"><h4>KU-ROOF-010</h4><span class="status-badge future-module">Сигнал к капитальному решению</span></div>
-        <p class="gc-row"><b>Симптом</b>Повторная протечка как CAPEX-сигнал</p>
-        <p class="gc-row"><b>Возможная причина</b>Risk → CAPEX (3+ повтора одного кода за сезон)</p>
-        <p class="gc-example">Первый безопасный шаг: собрать историю находок по компоненту, инициировать Capital Quest</p>
-        <p class="gc-row"><b>Источник</b>Sections 9, 13</p>
-        <span class="status-badge placeholder">Будет позже</span>
-      </div>
+    <div class="ku-tab-row" id="ku-tabs">
+      <button class="ku-tab active" data-ku-domain="ROOF">Кровля</button>
+      <button class="ku-tab" data-ku-domain="BASE">Подвал</button>
+      <button class="ku-tab" data-ku-domain="HEAT">Отопление</button>
+      <button class="ku-tab" data-ku-domain="WATR">Водоснабжение</button>
+      <button class="ku-tab" data-ku-domain="ELEC">Электроснабжение</button>
+      <button class="ku-tab" data-ku-domain="SEWR">Канализация</button>
+      <button class="ku-tab" data-ku-domain="FACD">Фасад</button>
+      <button class="ku-tab" data-ku-domain="CMNA">Подъезд / МОП</button>
+      <button class="ku-tab" data-ku-domain="LIFT">Лифт</button>
+      <button class="ku-tab" data-ku-domain="YARD">Двор</button>
     </div>
+    <p id="ku-domain-meta"></p>
+    <div class="gallery-grid" id="ku-gallery" role="list" aria-label="Карточки дефектов по домену"></div>
+    <div class="def-panel" id="def-panel" aria-live="polite"></div>
 
     <div class="divider" style="margin:52px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- ---- ROOF Media MVP Pack 001 ---- -->
-    <p class="eyebrow" id="media-pack" style="margin-top:40px;">Первый набор материалов по кровле</p>
+    <p class="eyebrow" id="media-pack" style="margin-top:40px;">ROOF Media MVP Pack 001</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Из 10 Knowledge Units рождается output pack</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">Структура output-файлов конвейера (без полного медиаплана — только форма пакета):</p>
 
@@ -1689,59 +1680,59 @@
       <div class="future-card media-card reveal">
         <span class="status-tag">KU-ROOF-001</span>
         <h4>Пятно на потолке</h4>
-        <p class="example"><b>Сценарий:</b> «Пятно на потолке — это симптом, не диагноз. Сфотографируйте и сообщите хаузмастеру — без самостоятельного вскрытия потолка».</p>
-        <p class="example"><b>Визуальная подсказка:</b> спокойный интерьерный кадр потолка с локальным влажным пятном, мягкий дневной свет.</p>
-        <p class="kg-update"><b>Подпись:</b> «Пятно после снега или дождя? Сфотографируйте и сообщите хаузмастеру — дальше разберёмся по стандарту».</p>
+        <p class="example"><b>Script:</b> «Пятно на потолке — это симптом, не диагноз. Сфотографируйте и сообщите хаузмастеру — без самостоятельного вскрытия потолка».</p>
+        <p class="example"><b>Visual prompt:</b> спокойный интерьерный кадр потолка с локальным влажным пятном, мягкий дневной свет.</p>
+        <p class="kg-update"><b>Caption:</b> «Пятно после снега или дождя? Сфотографируйте и сообщите хаузмастеру — дальше разберёмся по стандарту».</p>
       </div>
       <div class="future-card media-card reveal">
         <span class="status-tag">KU-ROOF-002</span>
         <h4>Наледь и сосульки</h4>
-        <p class="example"><b>Сценарий:</b> «Не сбивайте сосульки самостоятельно — это работа на высоте. Сообщите хаузмастеру или ОСИ».</p>
-        <p class="example"><b>Визуальная подсказка:</b> карниз дома с наледью зимой, нейтральный городской фон, без людей в опасной зоне.</p>
-        <p class="kg-update"><b>Подпись:</b> «Сосульки — не украшение, а сигнал. Не сбивайте сами: сообщите хаузмастеру».</p>
+        <p class="example"><b>Script:</b> «Не сбивайте сосульки самостоятельно — это работа на высоте. Сообщите хаузмастеру или ОСИ».</p>
+        <p class="example"><b>Visual prompt:</b> карниз дома с наледью зимой, нейтральный городской фон, без людей в опасной зоне.</p>
+        <p class="kg-update"><b>Caption:</b> «Сосульки — не украшение, а сигнал. Не сбивайте сами: сообщите хаузмастеру».</p>
       </div>
       <div class="future-card media-card reveal">
         <span class="status-tag">KU-ROOF-003</span>
         <h4>Стоячая вода на кровле</h4>
-        <p class="example"><b>Сценарий:</b> «Вода должна уходить с кровли за 48 часов. Если не уходит — это уже дефект, не погода».</p>
-        <p class="example"><b>Визуальная подсказка:</b> плоская кровля сверху, локальная стоячая вода, нейтральный технический кадр.</p>
-        <p class="kg-update"><b>Подпись:</b> «48 часов — порог. Дольше — повод для осмотра, а не для ожидания».</p>
+        <p class="example"><b>Script:</b> «Вода должна уходить с кровли за 48 часов. Если не уходит — это уже дефект, не погода».</p>
+        <p class="example"><b>Visual prompt:</b> плоская кровля сверху, локальная стоячая вода, нейтральный технический кадр.</p>
+        <p class="kg-update"><b>Caption:</b> «48 часов — порог. Дольше — повод для осмотра, а не для ожидания».</p>
       </div>
     </div>
-    <p class="ai-guide-disclaimer" style="color:rgba(248,245,239,.5);">Остальные 7 unit пока без примера сценария — это демо, не пропуск. <!-- PLACEHOLDER --></p>
+    <p class="ai-guide-disclaimer" style="color:rgba(248,245,239,.5);">Остальные 7 unit пока без примера сценария — это PLACEHOLDER, не пропуск. <!-- PLACEHOLDER --></p>
 
     <div class="divider" style="margin:52px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- ---- MVP Working Loop ---- -->
-    <p class="eyebrow" style="margin-top:40px;">Рабочий цикл</p>
+    <p class="eyebrow" style="margin-top:40px;">MVP Working Loop</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Один рабочий цикл, не новый архитектурный слой</h3>
 
-    <div class="commons-cycle" aria-label="Рабочий цикл">
-      <span class="cyc-node">Раздел знаний ROOF</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Единица знаний</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Карточка портала</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Сценарий</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Визуальная подсказка</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Короткое видео</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Комментарий / вопрос</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Опыт домов</span><span class="cyc-arrow">→</span>
-      <span class="cyc-node">Хранилище знаний</span>
+    <div class="commons-cycle" aria-label="MVP Working Loop">
+      <span class="cyc-node">ROOF Corpus</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Knowledge Unit</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Portal Card</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Script</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Visual Prompt</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Short / Reel</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Comment / Question</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Commons</span><span class="cyc-arrow">→</span>
+      <span class="cyc-node">Knowledge Repository</span>
     </div>
 
     <div class="divider" style="margin:52px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- ---- Controlled Evolution Note ---- -->
-    <p class="eyebrow" style="margin-top:40px;">Как развивается портал</p>
+    <p class="eyebrow" style="margin-top:40px;">Controlled Evolution Note</p>
     <p style="font-size:14.5px;color:rgba(248,245,239,.72); max-width:680px;">Новые модули не создаются без практического подтверждения.
     Если MVP покажет пробел — он будет обработан через Evolution Loop, а не немедленной правкой архитектуры.</p>
 
     <div class="chain-row" aria-hidden="true" style="margin-top:20px;">
-      <span class="cs">Пилот</span><span class="ar">→</span>
-      <span class="cs">Наблюдение</span><span class="ar">→</span>
-      <span class="cs">Пробел</span><span class="ar">→</span>
-      <span class="cs">Минимальное расширение</span><span class="ar">→</span>
-      <span class="cs">Пилот</span><span class="ar">→</span>
-      <span class="cs">Проверка</span>
+      <span class="cs">Pilot</span><span class="ar">→</span>
+      <span class="cs">Observation</span><span class="ar">→</span>
+      <span class="cs">Gap</span><span class="ar">→</span>
+      <span class="cs">Minimal Capability Extension</span><span class="ar">→</span>
+      <span class="cs">Pilot</span><span class="ar">→</span>
+      <span class="cs">Validation</span>
     </div>
     <p class="tip" style="margin-top:14px;">См. <code>HOUSEMASTER_EVOLUTION_PRINCIPLE.md</code> — этот блок не вводит новое правило, а напоминает уже зафиксированное.</p>
 
@@ -1749,10 +1740,9 @@
 </section>
 
 <!-- ================= 11C. HOUSEMASTER INTERFACE LIBRARY ================= -->
-<section class="pad on-graphite" id="library" aria-label="Служебная библиотека интерфейса">
+<section class="pad on-graphite" id="library" aria-label="Housemaster Interface Library">
   <div class="wrap">
-    <p class="eyebrow">Служебная библиотека интерфейса</p>
-    <p class="version-tag" style="margin-bottom:14px;display:inline-block;">Служебный раздел для команды проекта</p>
+    <p class="eyebrow">Housemaster Interface Library</p>
     <h2>Портал — это первая сборка из компонентов</h2>
     <p class="lede" style="color:rgba(248,245,239,.72)">Те же компоненты позже будут использоваться в PWA, Academy, Commons,
     Media Factory и AI Agent Interface. Ниже — не финальная дизайн-система, а первая попытка увидеть её на одной странице.</p>
@@ -1782,7 +1772,7 @@
     <div class="divider" style="margin:48px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- Component Gallery -->
-    <p class="eyebrow" style="margin-top:40px;">Компоненты интерфейса</p>
+    <p class="eyebrow" style="margin-top:40px;">Component Gallery</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Двенадцать компонентов, найденных в уже работающем прототипе</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">У каждого компонента — источник в онтологии, текущий статус
     и то, где он уже используется (или будет использоваться) в продуктах Housemaster.</p>
@@ -1877,7 +1867,7 @@
     <div class="divider" style="margin:56px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- Component Interaction Demo -->
-    <p class="eyebrow" style="margin-top:40px;">Как связаны элементы</p>
+    <p class="eyebrow" style="margin-top:40px;">Component Interaction Demo</p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">От узла онтологии — до продукта</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">Выберите узел онтологии — увидите цепочку,
     по которой он уже стал компонентом интерфейса в этом прототипе, и где его можно переиспользовать дальше.</p>
@@ -1897,7 +1887,7 @@
     <div class="divider" style="margin:56px 0 8px; background:rgba(248,245,239,.14)"></div>
 
     <!-- House Timeline -->
-    <p class="eyebrow" style="margin-top:40px;">История дома <span class="status-badge prototype" style="margin-left:8px;">PROTOTYPE</span></p>
+    <p class="eyebrow" style="margin-top:40px;">House Timeline <span class="status-badge prototype" style="margin-left:8px;">PROTOTYPE</span></p>
     <h3 style="color:var(--paper); font-size:21px; margin-bottom:8px;">Дом имеет историю, которую нужно сохранять</h3>
     <p style="font-size:14.5px;color:rgba(248,245,239,.65); max-width:680px;">Это пример, а не история реального дома. Цель — показать,
     что Act, CAPEX и Risk накапливаются во времени в одну непрерывную запись, а не теряются при смене председателя ОСИ.</p>
@@ -1929,11 +1919,11 @@
 
 <footer>
   <div class="wrap">
-    <span>Housemaster — Портал заботы о доме · MVP-сборка (портал + раздел знаний по кровле + медиапакет)</span>
+    <span>Housemaster — House Stewardship Portal · MVP Build (Portal + ROOF Corpus + Media Pack)</span>
     <span>Документ №0: HOUSEMASTER_SYSTEM_MANIFEST.md</span>
   </div>
   <div class="wrap" style="margin-top:8px;">
-    <span style="max-width:760px;">Некоторые модули (Помощник по дому, Карта знаний, будущие модули раздела «Опыт домов») являются демо и не обещают готовую функциональность — они показывают форму будущего интерфейса.</span>
+    <span style="max-width:760px;">Некоторые модули (AI Stewardship Guide, Living Knowledge Graph Preview, Commons future-модули) являются placeholders и не обещают готовую функциональность — они показывают форму будущего интерфейса.</span>
   </div>
 </footer>
 
@@ -2003,6 +1993,16 @@
       ctxDismissed = true;
     });
   }
+  /* Onboarding-хинт: панель появляется на 5 секунд, если пользователь ещё ничего не нажимал */
+  setTimeout(function(){
+    if(!ctxDismissed && !ctxPanel.classList.contains("show")){
+      ctxChain.textContent = "Нажмите любой домен, симптом или узел — здесь появится контекст действия";
+      ctxPanel.classList.add("show");
+      setTimeout(function(){
+        if(ctxChain.textContent.indexOf("Нажмите") === 0) ctxPanel.classList.remove("show");
+      }, 5000);
+    }
+  }, 2000);
 
   /* ---------------- 1. DOMAIN DATA ---------------- */
   var DOMAINS = {
@@ -2010,52 +2010,487 @@
       checks:"Покрытие, воронки внутреннего стока, парапет, примыкания — по плановому маршруту осмотра кровли.",
       artifact:"Акт осмотра кровли; при повторной протечке — сигнал на CAPEX.",
       symptoms:["ceiling"],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Пятно на потолке / наледь / протечка","Чек-лист кровли","Акт осмотра кровли","SOP сезонного осмотра","Кейс: протечка после снеготаяния","Commons discussion","Roof Agent"] },
     BASE: { name:"Подвал", symptom:"Сырость, запах, подтопление у вводов труб.",
       checks:"Вводы ХВС/ГВС/отопления, дренаж, гидроизоляция фундамента, состояние продухов.",
-      artifact:"Акт осмотра подвала; при запахе газа — отдельный протокол безопасности (см. раздел «Симптомы»).",
+      artifact:"Акт осмотра подвала; при запахе газа — отдельный протокол безопасности (SP-3).",
       symptoms:["smell","water"],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Запах / подтопление у вводов труб","Чек-лист подвала + Red Flag протокол","Акт осмотра подвала","SOP осмотра при подтоплении","Кейс: подтопление после паводка","Commons discussion","Base Agent"] },
     HEAT: { name:"Отопление", symptom:"Холодный радиатор при горячем стояке, недогрев по подъезду.",
       checks:"ИТП, циркуляционный насос, балансировка стояков от теплового узла до квартиры.",
       artifact:"Акт диагностики недогрева; решение о балансировке или ремонте ИТП.",
       symptoms:["cold"],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Холодная квартира / недогрев","Чек-лист ИТП и стояков","Акт диагностики недогрева","SOP подготовки к отопительному сезону","Кейс: разбалансировка контура","Commons discussion","Heat Agent"] },
     WATR: { name:"Водоснабжение", symptom:"Слабый напор, отсутствие горячей воды по стояку.",
       checks:"Водомерный узел, стояки ХВС/ГВС, запорная арматура, давление в системе.",
       artifact:"Акт осмотра водомерного узла; заявка на замену участка стояка при течи.",
       symptoms:[],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Слабый напор / нет ГВС по стояку","Чек-лист водомерного узла","Акт осмотра водоснабжения","SOP контроля давления","Кейс: течь стояка ГВС","Commons discussion","Water Agent"] },
     SEWR: { name:"Канализация", symptom:"Запах в подъезде, засор стояка, протечка лежака.",
       checks:"Канализационные стояки, лежаки в подвале, ревизионные люки.",
       artifact:"Акт осмотра + наряд на прочистку; контроль повторяемости запаха.",
       symptoms:[],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Запах в подъезде / засор стояка","Чек-лист ревизий и лежаков","Акт осмотра + наряд на прочистку","SOP контроля повторяемости","Кейс: хронический запах на этаже","Commons discussion","Sewer Agent"] },
     ELEC: { name:"Электроснабжение", symptom:"Тёмный подъезд, искрение в щитке, перебои освещения.",
       checks:"ВРУ, этажные щитки, кабельные линии, освещение МОП.",
-      artifact:"Акт осмотра ВРУ; при искрении — Red Flag протокол без самостоятельного вмешательства.",
+      artifact:"Акт осмотра ВРУ; при искрении — Red Flag протокол SP-4 без самостоятельного вмешательства.",
       symptoms:["spark"],
-      route:["Искрение в щитке / нет освещения","Red Flag протокол + чек-лист ВРУ","Акт осмотра электрощитка","SOP аварийного реагирования","Кейс: искрение этажного щитка","Commons discussion","Elec Agent"] },
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
+      route:["Искрение в щитке / нет освещения","Red Flag протокол SP-4 + чек-лист ВРУ","Акт осмотра электрощитка","SOP аварийного реагирования","Кейс: искрение этажного щитка","Commons discussion","Elec Agent"] },
     FACD: { name:"Фасад", symptom:"Трещина в межпанельном шве, нарушение облицовки.",
       checks:"Межпанельные швы, облицовка, окна МОП, балконные плиты — сезонный осмотр.",
       artifact:"Акт осмотра фасада; наблюдение за динамикой трещины при повторных осмотрах.",
       symptoms:["crack"],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Трещина в шве / нарушение облицовки","Чек-лист сезонного осмотра фасада","Акт осмотра фасада","SOP наблюдения за динамикой","Кейс: трещина шва на торце дома","Commons discussion","Facade Agent"] },
     CMNA: { name:"Подъезд / МОП", symptom:"Неисправный доводчик, разбитое окно, тёплопотери подъезда.",
       checks:"Входные двери, доводчики, окна МОП, лестничные клетки.",
       artifact:"Чек-лист планового обхода МОП; заявка на ремонт входной группы.",
       symptoms:[],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Неисправный доводчик / разбитое окно","Чек-лист обхода МОП","Акт осмотра входной группы","SOP планового обхода","Кейс: теплопотери подъезда зимой","Commons discussion","Entrance Agent"] },
     LIFT: { name:"Лифт", symptom:"Застревание, неисправность дверей, просроченное освидетельствование.",
       checks:"Кабина, привод, система аварийной сигнализации — в координации с лифтовой организацией.",
       artifact:"Контроль договора обслуживания; координация аварийного вызова при застревании.",
       symptoms:[],
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
       route:["Застревание / неисправность дверей","Координация с лифтовой организацией","Акт + аварийный вызов","SOP контроля освидетельствования","Кейс: просрочка освидетельствования","Commons discussion","Lift Agent"] },
     YARD: { name:"Двор", symptom:"Разрушение покрытия, неисправность освещения, повреждение площадки.",
       checks:"Проезды, дворовое освещение, ограждение, оборудование детской площадки.",
       artifact:"Акт сезонного осмотра территории (весна / осень).",
       symptoms:[],
-      route:["Разрушение покрытия / нет освещения","Чек-лист сезонного осмотра двора","Акт осмотра территории","SOP весеннего / осеннего обхода","Кейс: травмоопасность на площадке","Commons discussion","Yard Agent"] }
+      sla:{l1:"5–10 р.д. / 30 дн.",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
+      route:["Разрушение покрытия / нет освещения","Чек-лист сезонного осмотра двора","Акт осмотра территории","SOP весеннего / осеннего обхода","Кейс: травмоопасность на площадке","Commons discussion","Yard Agent"] },
+    EMRG: { name:"Аварийные ситуации", symptom:"Прорыв трубопровода, запах газа, искрение, обесточивание МКД в зимний период.",
+      checks:"Определить источник угрозы, обезопасить жителей, вызвать аварийные службы. Хаузмастер не устраняет — он координирует.",
+      artifact:"Акт ликвидации аварии с фотофиксацией + уведомление председателя ОСИ немедленно (звонок, затем письмо).",
+      symptoms:["smell","spark","water"],
+      sla:{l1:"—",l2:"24 ч / 7–14 дн.",l3:"1–2 ч / немедленно"},
+      route:["Угроза жизни / аварийный сигнал","Безопасность жителей (эвакуация)","Вызов аварийных служб (112 / 104 / 101)","SOP аварийного реагирования (EMRG-SOP)","Акт ликвидации аварии","Уведомление ОСИ + отчёт","EMRG Agent"] }
+  };
+
+
+  /* ============================================================
+     DEFECTS — карточки дефектов Том IV (MVP 1.0)
+     18 карточек: ROOF×5, BASE×4, HEAT×3, WATR×3, ELEC×3
+     ============================================================ */
+  var DEFECTS = {
+    "ROOF-DEF-001": {
+      title:"Протечка кровли — намокание потолка",
+      severity:"L2", capex:false,
+      codes:["ROOF-L2-001","ROOF-L2-007"],
+      desc:"Проникновение атмосферных осадков через нарушения покрытия или примыканий. Источник почти всегда находится НЕ точно над пятном — вода идёт по уклону плиты.",
+      signs:["Мокрое или жёлтое пятно на потолке верхнего этажа","Пузырение и отслоение отделки потолка","Ржавые разводы при активной арматуре","Запах сырости без видимого пятна"],
+      causes:["Разрушение герметика примыканий к парапетам (35% случаев)","Засор водосточной воронки — стоячая вода создаёт давление","Разрыв или вздутие рулонного покрытия","Ледяная пробка в воронке (зимой)"],
+      action:"Сфотографируйте пятно, отметьте дату появления. Не вскрывайте потолок. Сообщите хаузмастеру — нужен осмотр кровли.",
+      escalate:"Несколько квартир → L3. Прогиб перекрытия → L3 + 112.",
+      source:"Том IV · ROOF-DEF-001 · Секции 5, 6, 8, 10 Corpus"
+    },
+    "ROOF-DEF-002": {
+      title:"Вздутие и разрыв кровельного покрытия",
+      severity:"L2", capex:true,
+      codes:["ROOF-L2-002","ROOF-L2-005"],
+      desc:"Нарушение сцепления слоёв рулонного покрытия. Вздутие — первый признак расслоения, разрыв — следствие термоциклических нагрузок. Казахстанский климат ускоряет деградацию в 2–3 раза.",
+      signs:["Выпуклые пузыри на поверхности покрытия","Глухой звук при простукивании — пустота под покрытием","Линейные трещины или разрывы по верхнему слою","Стоячая вода в зоне вздутий"],
+      causes:["Паровое давление: пар из помещений поднимает покрытие снизу","UV-деградация битума при t° > +70°C","Нарушение технологии укладки при предыдущем ремонте"],
+      action:"Зафиксируйте вздутия на фото с предметом-масштабом. Не ходите по ним — риск провала. Сообщите хаузмастеру.",
+      escalate:"Площадь вздутий > 15% → CAPEX-сигнал. Разрыв + намокание → L2 срочно.",
+      source:"Том IV · ROOF-DEF-002 · Секции 5, 6, 8"
+    },
+    "ROOF-DEF-003": {
+      title:"Намокание утеплителя кровли",
+      severity:"L2", capex:true,
+      codes:["ROOF-L2-008","ROOF-L1-004"],
+      desc:"Скрытый длительно развивающийся дефект: влага накапливается в утеплителе без видимых разрывов покрытия. Обнаруживается только влагомером или при вскрытии.",
+      signs:["Иней или конденсат на потолке без видимой течи","Холодный потолок по сравнению с соседними квартирами","Ржавые пятна без активной капели","Влагомер > 80% в зоне утеплителя"],
+      causes:["Повреждение пароизоляции — пар конденсируется в кровельном пироге","Длительные микропротечки через примыкания","Нарушение послойности при предыдущем ремонте"],
+      action:"Сообщите хаузмастеру о холодном потолке и подозрении на намокание. Для диагностики нужен влагомер — не визуальный осмотр.",
+      escalate:"Намокание > 20% площади → замена утеплителя (CAPEX).",
+      source:"Том IV · ROOF-DEF-003 · Секции 5, 6, 8"
+    },
+    "ROOF-DEF-004": {
+      title:"Засор воронки и ледяная пробка",
+      severity:"L2", capex:false,
+      codes:["ROOF-L2-004","ROOF-L1-002"],
+      desc:"Блокирование водоотводящей воронки мусором или льдом. Создаёт гидростатическое давление на покрытие — ускоряет разрушение примыканий. Зимняя ледяная пробка требует сокращённого SLA.",
+      signs:["Стоячая вода на кровле после дождя или снеготаяния","Мусор, листья, гравий у горловины воронки","Ледяная наледь вокруг воронки зимой","Перелив воды через парапет"],
+      causes:["Листопад (октябрь) без плановой прочистки","Деградация кровельного гравия — мелкая фракция смывается в воронку","Цикличные замерзания воды в горловине при t° около 0°C"],
+      action:"Не прочищайте воронку самостоятельно (риск повредить горловину). Сообщите хаузмастеру, сфотографируйте стоячую воду.",
+      escalate:"Ледяная пробка + мороз → SLA 8 ч. Перелив на пешеходную зону → оцепление.",
+      source:"Том IV · ROOF-DEF-004 · Секции 5, 6, 10"
+    },
+    "ROOF-DEF-005": {
+      title:"Наледь и сосульки на кровле",
+      severity:"L2", capex:false,
+      codes:["ROOF-L2-003"],
+      desc:"Образование льда у карнизов и парапетов вследствие таяния снега на тёплой кровле и замерзания стекающей воды. Прямая угроза жизни людей при падении ледяных масс.",
+      signs:["Сосульки, свисающие с карниза или парапетного металла","Ледяной вал у основания парапета","Следы протечек на фасаде под карнизом"],
+      causes:["Тепловые потери через кровлю: снег тает изнутри","Цикличный перепад температур: день > 0°C, ночь < 0°C","Засоренные воронки — вода задерживается и замерзает"],
+      action:"Не сбивайте сосульки самостоятельно — это работа на высоте. Ограничьте вход в опасную зону, сообщите хаузмастеру / ОСИ.",
+      escalate:"Нависающий лёд над пешеходной зоной → L2 + оцепление немедленно. Падение сосульки → L3 + 112.",
+      source:"Том IV · ROOF-DEF-005 · Секции 5, 6, 11"
+    },
+    "BASE-DEF-001": {
+      title:"Подтопление подвала",
+      severity:"L2", capex:true,
+      codes:["BASE-L2-001","BASE-L2-007"],
+      desc:"Накопление воды на полу подвала. Три источника: прорыв трубопровода, паводковые грунтовые воды (март–апрель), нарушение дренажа. Для МКД РК паводковое подтопление — предсказуемая сезонная угроза.",
+      signs:["Стоячая вода любого объёма на полу подвала","Влажный пол после частичного испарения","Ватерлиния на стенах — следы прошлых подтоплений"],
+      causes:["Прорыв трубопровода ХВС, ГВС или отопления","Сезонный паводок — подъём грунтовых вод","Нарушение дренажной системы"],
+      action:"Не входите в подвал при наличии оголённой проводки в воде. Зафиксируйте уровень воды на фото если безопасно. Сообщите хаузмастеру.",
+      escalate:"Вода нарастает > 5 см/мин → RED FLAG, выйти. Электрооборудование в зоне воды → обесточить.",
+      source:"Том IV · BASE-DEF-001 · Секции B.1–B.5"
+    },
+    "BASE-DEF-002": {
+      title:"Коррозия трубопроводов подвала",
+      severity:"L2", capex:true,
+      codes:["BASE-L2-003","BASE-L2-004"],
+      desc:"Электрохимическое разрушение стальных трубопроводов. В МКД советского фонда РК большинство труб эксплуатируется 40–60 лет при расчётном ресурсе 25–35 лет.",
+      signs:["Стадия 1: рыжий налёт — норма","Стадия 2: вздутия ржавчины — потеря стенки 10–20%","Стадия 3: каверны — потеря стенки > 30%, CAPEX","Стадия 4: капли без трещины — сквозная коррозия"],
+      causes:["Электрохимическая коррозия в условиях влажного подвала","Блуждающие токи от электрооборудования","Отсутствие планового обслуживания"],
+      action:"Осмотрите трубы визуально (без прикосновения). Определите стадию. Стадия 3–4 → сообщите хаузмастеру с фото + масштабным предметом.",
+      escalate:"Стадия 3 → CAPEX. Стадия 4 (капли) → L3, аварийная служба.",
+      source:"Том IV · BASE-DEF-002 · Секция B.3"
+    },
+    "BASE-DEF-003": {
+      title:"Плесень и грибок в подвале",
+      severity:"L2", capex:false,
+      codes:["BASE-L2-002","BASE-L1-006"],
+      desc:"Рост колоний плесневых грибков при влажности > 70%. Споры через вентиляцию попадают в квартиры. Особо опасно для жителей с аллергиями, астмой, иммунодефицитом.",
+      signs:["Чёрные, зелёные или серые пятна на стенах","Белый пушистый налёт мицелия — начальная стадия","Запах сырости и затхлости при входе","Шелушение штукатурки в зонах роста"],
+      causes:["Длительная влажность > 70% (подтопления, конденсат)","Нарушение вентиляции — засоренные продухи","Нарушения трубопроводов без устранения источника влаги"],
+      action:"Не трогайте плесень руками без перчаток и маски. Сообщите хаузмастеру. При площади > 0,5 кв.м — маска FFP2 обязательна.",
+      escalate:"Запах из подвала слышен в подъезде → L2. Площадь > 5 кв.м → специализированная обработка.",
+      source:"Том IV · BASE-DEF-003 · Секция B.0"
+    },
+    "BASE-DEF-004": {
+      title:"Разрушение гидроизоляции фундамента",
+      severity:"L2", capex:true,
+      codes:["BASE-L1-003","BASE-L2-007"],
+      desc:"Нарушение гидроизоляционного слоя фундаментных конструкций. В советском фонде РК гидроизоляция — битумные обмазки с ресурсом 15–25 лет.",
+      signs:["Высолы — белые соляные пятна на фундаментных стенах","Влажные тёмные пятна после осадков","Трещины в штукатурке с намокшими краями"],
+      causes:["Исчерпание ресурса битумной гидроизоляции (> 25 лет)","Нарушение отмостки — вода уходит к фундаменту","Механические повреждения при земляных работах рядом с МКД"],
+      action:"Зафиксируйте высолы и влажные пятна на фото. Сообщите хаузмастеру для планового осмотра.",
+      escalate:"Системное подтопление 2+ сезона подряд → восстановление гидроизоляции (CAPEX).",
+      source:"Том IV · BASE-DEF-004 · Секция B.0"
+    },
+    "HEAT-DEF-001": {
+      title:"Недогрев квартиры / стояка отопления",
+      severity:"L2", capex:false,
+      codes:["HEAT-L2-001","HEAT-L2-002","HEAT-L2-007"],
+      desc:"Снижение t° теплоносителя в стояке или отсутствие прогрева радиаторов. Диагностика: от ИТП → стояк → квартира. Нельзя начинать с квартиры и делать вывод о теплосети.",
+      signs:["Радиатор холодный или чуть тёплый","ИК-термометр на стояке ниже нормы","Соседи по стояку тоже жалуются","Разница t° между квартирами одного стояка > 5°C"],
+      causes:["Недостаточная t° от теплосети","Воздушная пробка в стояке","Нарушение балансировки","Засор грязевика ИТП"],
+      action:"Проверьте, тёплый ли стояк в подъезде на ощупь. Не разбирайте и не сливайте радиатор самостоятельно. Сообщите хаузмастеру.",
+      escalate:"t° в квартире < +18°C → L2 (норма СанПиН). Прорыв стояка → L3.",
+      source:"Том IV · HEAT-DEF-001 · Секция H.2"
+    },
+    "HEAT-DEF-002": {
+      title:"Течь на тепловом узле / стояке отопления",
+      severity:"L2", capex:true,
+      codes:["HEAT-L2-003","HEAT-L2-004"],
+      desc:"Нарушение герметичности соединений системы отопления. Горячая вода (70–90°C, 4–6 бар) создаёт ожоговую угрозу при прорыве.",
+      signs:["Капли или подтёки на трубопроводе или фланцах","Белые известковые разводы под местом течи","Влажное пятно на полу под трубой"],
+      causes:["Износ резьбовых уплотнений","Коррозия металла до сквозного свища","Гидроудар при аварийном сбросе давления"],
+      action:"Не приближайтесь к активной течи горячего стояка — ожог. Сообщите хаузмастеру немедленно. При прорыве — вызов аварийной службы.",
+      escalate:"Активная струйка → L2, подрядчик сегодня. Прорыв → L3, перекрыть стояк.",
+      source:"Том IV · HEAT-DEF-002 · Секция H.0"
+    },
+    "HEAT-DEF-003": {
+      title:"Аварийное отключение теплоснабжения МКД",
+      severity:"L3", capex:false,
+      codes:["HEAT-L3-001"],
+      desc:"Полное прекращение подачи тепла в МКД в отопительный сезон. При t° ниже -10°C — непосредственная угроза жизни уязвимых жителей.",
+      signs:["Все стояки холодные (ИК-термометром < +30°C)","Нет давления на вводе ИТП","Жалобы от нескольких подъездов одновременно"],
+      causes:["Авария на тепловой магистрали","Отказ насосов ИТП","Аварийное отключение электроснабжения"],
+      action:"Немедленно сообщите хаузмастеру и в теплоснабжающую организацию. При t° < -10°C и нет ответа за 30 мин — вызов МЧС.",
+      escalate:"t° в квартирах < +14°C за 4 ч → уведомить МЧС об уязвимых жителях.",
+      source:"Том IV · HEAT-DEF-003 · Секция H.0"
+    },
+    "WATR-DEF-001": {
+      title:"Засор фильтра и падение давления ХВС",
+      severity:"L2", capex:false,
+      codes:["WATR-L1-001","WATR-L2-001"],
+      desc:"Постепенное снижение давления в системе ХВС по всему МКД вследствие засора фильтра-грязевика на вводном узле.",
+      signs:["Слабый напор по всему МКД (не в одной квартире)","Перепад манометров до и после фильтра > 0,5 бар","Снижение нарастает постепенно неделями"],
+      causes:["Засор продуктами коррозии из магистрали водоканала","Попадание строительного мусора при ремонтах сети","Длительный интервал между промывками (норма: раз в год)"],
+      action:"Сообщите хаузмастеру о слабом напоре во всём доме. Не звоните в водоканал без проверки собственного фильтра — причина может быть в МКД.",
+      escalate:"Давление < 0,3 МПа на верхних этажах → L2. Полное отсутствие воды → L2 срочно.",
+      source:"Том IV · WATR-DEF-001 · Секция W.3"
+    },
+    "WATR-DEF-002": {
+      title:"Слабый напор / отсутствие ГВС",
+      severity:"L2", capex:false,
+      codes:["WATR-L2-002","WATR-L2-003","WATR-L1-005"],
+      desc:"Снижение t° или отсутствие горячей воды в системе ГВС. При t° 25–50°C активно размножается Legionella pneumophila — санитарный риск.",
+      signs:["ГВС холодная или еле тёплая (t° < 50°C)","ИК на стояке ГВС показывает t° < 55°C","Горячая вода долго не появляется при открытом кране"],
+      causes:["Недостаточная t° теплоносителя для нагрева ГВС","Остановка циркуляционного насоса ГВС","Плановое отключение ГВС на промывку (до 14 суток)"],
+      action:"Измерьте t° ГВС из крана термометром. Если < 60°C по всему дому — сообщите хаузмастеру. Уточните, нет ли планового отключения.",
+      escalate:"t° ГВС < 60°C → L2, санитарный риск. Нет ГВС > 14 суток → жалоба в водоканал.",
+      source:"Том IV · WATR-DEF-002 · Секция W.0"
+    },
+    "WATR-DEF-003": {
+      title:"Течь или прорыв стояка ХВС / ГВС",
+      severity:"L2/L3", capex:true,
+      codes:["WATR-L2-004","WATR-L3-001","WATR-L3-002"],
+      desc:"Нарушение герметичности стояков. Прорыв ГВС создаёт ожоговую угрозу (t° 60–75°C). Прорыв ХВС — быстрое затопление квартир снизу.",
+      signs:["Капли или мокрое пятно у резьбового соединения","Активная струйка воды из стояка в МОП","Намокание потолка в квартире без кровельной причины"],
+      causes:["Сквозная коррозия стальных труб (стадия 4)","Износ резьбовых уплотнений","Гидроудар при аварийном открытии задвижки"],
+      action:"Не приближайтесь к прорыву ГВС (ожог). Немедленно сообщите хаузмастеру. При прорыве ХВС с затоплением — вызов аварийной службы.",
+      escalate:"ГВС прорвало (t° > 50°C) → L3 RED FLAG. ХВС прорыв с затоплением → L3, перекрыть ввод немедленно.",
+      source:"Том IV · WATR-DEF-003 · Секция W.0"
+    },
+    "ELEC-DEF-001": {
+      title:"Отсутствие освещения МОП",
+      severity:"L2", capex:false,
+      codes:["ELEC-L2-001","ELEC-L2-003","ELEC-L2-004"],
+      desc:"Полное или частичное отсутствие освещения мест общего пользования. Угроза травматизма на лестницах. Нарушение требований пожарной безопасности.",
+      signs:["Один или несколько тёмных этажей в подъезде","Аварийный светильник не в дежурном режиме","Всё здание без освещения МОП"],
+      causes:["Перегоревшая лампа (наиболее часто)","Выбитый автомат в этажном щитке","Обрыв кабельной линии в МОП"],
+      action:"Сообщите хаузмастеру или председателю ОСИ. Не пытайтесь самостоятельно менять лампы в электрощитках — это зона специалиста.",
+      escalate:"Аварийное освещение не работает → L2, замена в 3 р.д. Полное обесточивание зимой → L3.",
+      source:"Том IV · ELEC-DEF-001 · Секция E.1"
+    },
+    "ELEC-DEF-002": {
+      title:"Перегрев этажного щитка",
+      severity:"L2/L3", capex:true,
+      codes:["ELEC-L2-002","ELEC-L2-006"],
+      desc:"Нагрев корпуса этажного щитка сверх нормального теплового режима. Свидетельствует о плохом контакте, перегрузке или нарушении изоляции. Хаузмастер определяет симптом снаружи — не открывает щиток.",
+      signs:["Дверца щитка тёплая или горячая на ощупь снаружи","Запах горелой пластмассы у щитка","Тёмные следы у вентиляционных щелей дверцы"],
+      causes:["Плохой (окисленный) контакт в клеммах","Систематическая перегрузка линии","Попадание влаги в щиток"],
+      action:"Не открывайте щиток. Потрогайте дверцу снаружи — если горячая, немедленно сообщите хаузмастеру. При запахе горелого — отойдите и вызовите 101.",
+      escalate:"Запах горелого → L3, электрик немедленно. Дым / искры → L3 RED FLAG, 101, эвакуация.",
+      source:"Том IV · ELEC-DEF-002 · Секция E.2"
+    },
+    "ELEC-DEF-003": {
+      title:"Задымление / искрение электрооборудования",
+      severity:"L3", capex:false,
+      codes:["ELEC-L3-001","ELEC-L3-002","ELEC-L3-003"],
+      desc:"Аварийное состояние: горение изоляции, дуговое замыкание, задымление. Прямая угроза пожара и поражения током. Хаузмастер не диагностирует — он выходит и вызывает службы.",
+      signs:["Дым из вентиляционных отверстий щитка","Видимые искры в зоне оборудования","Запах горящей изоляции (сладковато-едкий)","Оголённый провод под напряжением в МОП"],
+      causes:["Дуговое замыкание при разрушении изоляции","Перегрузка линии сверх критического значения","Попадание влаги в щиток"],
+      action:"Немедленно выйдите из зоны. Не трогайте оборудование. Вызовите 101 (пожарная) и 112. Предупредите жителей об эвакуации.",
+      escalate:"Дым → 101 НЕМЕДЛЕННО, эвакуация. Оголённый провод → не приближаться, оцепление.",
+      source:"Том IV · ELEC-DEF-003 · Секция E.4"
+    },
+    "SEWR-DEF-001": {
+      title:"Запах канализации в подъезде или квартире",
+      severity:"L2", capex:false,
+      codes:["SEWR-L2-001","SEWR-L1-003"],
+      desc:"Проникновение канализационных газов в МОП или квартиру через пересохшие или нарушенные гидрозатворы, трещины в стояке, неисправные ревизии. Запах с примесью сероводорода — санитарная угроза.",
+      signs:["Характерный запах в подъезде или ванной без очевидного источника","Запах сильнее на нижних этажах или в подвале","Запах появляется после длительного отсутствия использования сантехники"],
+      causes:["Пересохший гидрозатвор сифона при долгом неиспользовании","Трещина в теле стояка канализации","Неисправная или отсутствующая заглушка ревизии","Засор лежака — давление газов в обратном направлении"],
+      action:"Залейте воду в редко используемые сантехнические приборы (пол-литра в каждый сифон). Если запах не уходит — сообщите хаузмастеру.",
+      escalate:"Запах по всему подъезду → L2, осмотр стояка. Запах газа (не канализация) → 104 немедленно.",
+      source:"Том IV · SEWR-DEF-001 · Секция S.1"
+    },
+    "SEWR-DEF-002": {
+      title:"Засор канализационного стояка",
+      severity:"L2", capex:false,
+      codes:["SEWR-L2-002","SEWR-L2-004"],
+      desc:"Блокирование проходного сечения стояка жировыми отложениями, мусором или посторонними предметами. При засоре стояка страдают все квартиры, подключённые ниже места засора.",
+      signs:["Медленный слив воды в нескольких квартирах одного стояка","Запах из слива при попытке слива воды","Обратный выброс воды или пены через унитаз нижней квартиры"],
+      causes:["Жировые и мыльные отложения на стенках стояка (многолетние)","Посторонний предмет, попавший в стояк","Нарушение уклона лежаков в подвале — застой воды"],
+      action:"Не лейте горячую воду или химические реагенты самостоятельно. Сообщите хаузмастеру — требуется прочистка через ревизию.",
+      escalate:"Обратный выброс через несколько квартир → L2, срочная прочистка. Разрыв стояка под давлением → L3.",
+      source:"Том IV · SEWR-DEF-002 · Секция S.2"
+    },
+    "SEWR-DEF-003": {
+      title:"Протечка лежака или засорение ревизии в подвале",
+      severity:"L2", capex:true,
+      codes:["SEWR-L2-003","SEWR-L1-005"],
+      desc:"Нарушение герметичности горизонтальных канализационных трубопроводов (лежаков) в подвале или недоступность ревизионных отверстий для обслуживания.",
+      signs:["Лужи под лежаком в подвале","Следы высохших потёков на трубах и полу","Запах при входе в подвал без следов воды (микропротечка)","Ревизионные люки заварены, замурованы или закрашены"],
+      causes:["Коррозия чугунных лежаков (ресурс 40–50 лет)","Нарушение раструбных соединений при просадке основания","Механическое повреждение при ремонтных работах"],
+      action:"Зафиксируйте место и характер протечки на фото. Не заходите в подвал без необходимости. Сообщите хаузмастеру.",
+      escalate:"Активная течь → L2, подрядчик в течение суток. Разрыв лежака с затоплением подвала → L3.",
+      source:"Том IV · SEWR-DEF-003 · Секция S.0"
+    },
+    "FACD-DEF-001": {
+      title:"Трещина в межпанельном шве",
+      severity:"L1/L2", capex:false,
+      codes:["FACD-L1-001","FACD-L2-001"],
+      desc:"Нарушение герметичности шва между панелями. Большинство трещин в фасадных швах не несёт конструктивной угрозы, но является каналом проникновения влаги и холода. Требует наблюдения за динамикой.",
+      signs:["Видимая щель или трещина по линии шва","Пятна высолов по обе стороны от шва","Продувание или сквозняк в квартирах угловых комнат","Промерзание угла комнаты зимой"],
+      causes:["Усадка и температурное расширение панелей (15–20 лет эксплуатации)","Деградация герметизирующей мастики","Недостаточное заполнение шва при предыдущем ремонте"],
+      action:"Сфотографируйте трещину с монетой или ладонью для масштаба. Отметьте дату наблюдения. Не заполняйте шов самостоятельно.",
+      escalate:"Ширина > 5 мм → L2, срочная заделка до морозов. Отслоение куска панели → L3 + оцепление.",
+      source:"Том IV · FACD-DEF-001 · Секция F.1"
+    },
+    "FACD-DEF-002": {
+      title:"Отслоение фасадной облицовки или плитки",
+      severity:"L2/L3", capex:true,
+      codes:["FACD-L2-002","FACD-L3-001"],
+      desc:"Отрыв элемента облицовки или плитки фасада. Прямая угроза жизни пешеходов при падении с высоты. Хаузмастер фиксирует, не устраняет — нужна специализированная компания с допуском на высотные работы.",
+      signs:["Видимое отставание плитки от поверхности","Глухой звук при простукивании (пустота за плиткой)","Упавший фрагмент облицовки на земле","Трещина по периметру плитки"],
+      causes:["Разрушение адгезионного слоя при температурных циклах","Длительное намокание при нарушении швов","Некачественный монтаж при предыдущем ремонте"],
+      action:"Немедленно ограничьте пешеходную зону под опасным участком. Сообщите хаузмастеру / председателю ОСИ. Не пытайтесь прощупывать плитку с земли.",
+      escalate:"Упавший фрагмент → L3 RED FLAG: оцепление + 102 (если пострадавшие). Несколько нависающих плиток → подрядчик в тот же день.",
+      source:"Том IV · FACD-DEF-002 · Секция F.2"
+    },
+    "FACD-DEF-003": {
+      title:"Разрушение балконной плиты или козырька",
+      severity:"L2/L3", capex:true,
+      codes:["FACD-L2-003","FACD-L3-002"],
+      desc:"Коррозия арматуры и скалывание бетона балконных плит, козырьков над входом, лоджий — один из наиболее опасных дефектов МКД. Нависающий бетон с арматурой — немедленная угроза жизни.",
+      signs:["Сколы бетона, обнажение арматуры","Ржавые потёки на фасаде под плитой","Видимый прогиб плиты балкона","Упавшие куски штукатурки под балконом"],
+      causes:["Карбонизация бетона → коррозия арматуры → расширение → скол","Нарушение гидроизоляции балконного покрытия","Расчётный срок службы плит (50–60 лет для советского фонда) исчерпан"],
+      action:"Ограничьте зону под балконом. Не выходите на балкон с видимыми трещинами плиты. Немедленно сообщите хаузмастеру.",
+      escalate:"Нависающий бетон над тротуаром → L3: оцепление + подрядчик сегодня. Обрушение части плиты → 112.",
+      source:"Том IV · FACD-DEF-003 · Секция F.0"
+    },
+    "CMNA-DEF-001": {
+      title:"Неисправность доводчика или дверного замка подъезда",
+      severity:"L1", capex:false,
+      codes:["CMNA-L1-001","CMNA-L1-002"],
+      desc:"Дверь подъезда не закрывается или не запирается. Прямо влияет на тепловые потери подъезда зимой и безопасность доступа. Один из наиболее частых запросов жителей.",
+      signs:["Дверь не закрывается после прохода","Доводчик гудит или закрывает дверь рывком","Дверной замок заедает или не фиксирует язычок","Дверь не запирается на домофон / кодовый замок"],
+      causes:["Износ доводчика (ресурс 3–5 лет при активном использовании)","Нарушение регулировки скорости доводчика","Механическое повреждение замка или полотна"],
+      action:"Сообщите хаузмастеру или на платформу заявок. Если дверь не закрывается — предупредите соседей по стояку. Не пытайтесь регулировать доводчик самостоятельно.",
+      escalate:"Дверь не закрывается зимой → L1 срочно (теплопотери + безопасность). Сломан ключевой цилиндр замка → L2.",
+      source:"Том IV · CMNA-DEF-001 · Секция C.1"
+    },
+    "CMNA-DEF-002": {
+      title:"Разбитое или неисправное окно в МОП",
+      severity:"L2", capex:false,
+      codes:["CMNA-L2-001","CMNA-L1-004"],
+      desc:"Нарушение остекления на лестничной клетке, в лифтовом холле или коридоре. Создаёт сквозняк, промерзание МОП зимой и риск травмы от осколков.",
+      signs:["Разбитое стекло или трещина по всему полотну","Выпавший стеклопакет из рамы","Рама не закрывается — постоянный сквозняк","Конденсат и промерзание на зимних периметрах"],
+      causes:["Механическое повреждение (вандализм или случайность)","Разрушение уплотнителей рамы при перепадах температур","Нарушение крепления рамы к проёму при усадке здания"],
+      action:"Ограничьте доступ к осколкам. Сообщите хаузмастеру — временная защита нужна в тот же день (особенно зимой). Не убирайте осколки без перчаток.",
+      escalate:"Зима + разбитое окно на этаже → L2, временная заглушка в течение суток. Осколки на пути эвакуации → L2 срочно.",
+      source:"Том IV · CMNA-DEF-002 · Секция C.2"
+    },
+    "CMNA-DEF-003": {
+      title:"Теплопотери подъезда — промерзание МОП",
+      severity:"L1/L2", capex:false,
+      codes:["CMNA-L1-003","CMNA-L2-002"],
+      desc:"Систематическое снижение температуры в МОП ниже нормативной. Ускоряет деградацию конструкций, создаёт дискомфорт для жителей, снижает ресурс инженерного оборудования подъезда.",
+      signs:["t° в подъезде < +16°C при работающем отоплении дома","Иней на лестничных перилах или подоконниках","Конденсат и лёд у входных дверей","Жалобы жителей на промерзание угловых квартир без явной причины"],
+      causes:["Неисправная входная дверь (доводчик, уплотнитель)","Разбитые или негерметичные окна МОП","Продуваемые щели под дверьми технических помещений"],
+      action:"Определите источник холода — дверь или окно. Временно уплотните зазор подручными средствами. Сообщите хаузмастеру для комплексного осмотра МОП.",
+      escalate:"t° < +10°C зимой → L2: комплексный осмотр МОП в течение суток. Промерзание нескольких подъездов → проблема в ИТП или стояках отопления.",
+      source:"Том IV · CMNA-DEF-003 · Секция C.3"
+    },
+    "LIFT-DEF-001": {
+      title:"Застревание кабины лифта",
+      severity:"L3", capex:false,
+      codes:["LIFT-L3-001","LIFT-L2-003"],
+      desc:"Остановка кабины между этажами с заблокированными дверьми. Ситуация требует немедленной координации с лифтовой обслуживающей организацией. Хаузмастер не вскрывает шахту и не выводит людей самостоятельно.",
+      signs:["Кабина остановилась и двери не открываются","Сработала аварийная кнопка (громкая связь)","Жители не могут выйти из кабины"],
+      causes:["Обрыв или ослабление тягового каната","Срабатывание ловителей при превышении скорости","Неисправность концевых выключателей этажных остановок","Отключение электроэнергии"],
+      action:"Попросите застрявших оставаться в кабине и успокоиться. Немедленно вызовите аварийную лифтовую службу (контакт в договоре обслуживания). Сообщите хаузмастеру.",
+      escalate:"Люди застряли > 30 мин без связи с лифтовой службой → 112. Дым или запах горелого из шахты → 101 немедленно.",
+      source:"Том IV · LIFT-DEF-001 · Секция L.3"
+    },
+    "LIFT-DEF-002": {
+      title:"Неисправность дверей лифта",
+      severity:"L2", capex:false,
+      codes:["LIFT-L2-001","LIFT-L2-002"],
+      desc:"Двери лифта не открываются, не закрываются или открываются при движении кабины. Неисправность дверей — наиболее частая причина остановки лифта и основной источник травм.",
+      signs:["Дверь не открывается на нужном этаже","Дверь не закрывается — лифт не едет","Дверь дёргается или закрывается рывком","Кабина уехала с открытой дверью шахты"],
+      causes:["Износ роликов и направляющих дверного механизма","Нарушение регулировки фотоэлемента или концевого выключателя","Засор или повреждение нижнего порогового профиля"],
+      action:"Не пытайтесь удерживать двери руками или блокировать их посторонними предметами. Сообщите хаузмастеру — необходим вызов лифтовой организации.",
+      escalate:"Кабина едет с открытыми дверями → немедленно выйдите, заблокируйте лифт, вызовите лифтовую службу. Зажатый человек дверью → 112.",
+      source:"Том IV · LIFT-DEF-002 · Секция L.2"
+    },
+    "LIFT-DEF-003": {
+      title:"Просрочка технического освидетельствования лифта",
+      severity:"L2", capex:false,
+      codes:["LIFT-L1-001","LIFT-L2-005"],
+      desc:"Эксплуатация лифта без действующего свидетельства технического освидетельствования или свидетельства о вводе в эксплуатацию. В Казахстане лифты подлежат ежегодному освидетельствованию государственным органом.",
+      signs:["Дата последнего освидетельствования в паспорте лифта истекла","Отсутствует текущий документ в кабине (табличка / QR)","Лифтовая организация не прислала уведомление о плановом осмотре"],
+      causes:["Несвоевременная подача заявки на освидетельствование","Выявленные при осмотре нарушения — предписание о приостановке","Задержка оплаты договора с лифтовой организацией"],
+      action:"Проверьте паспорт лифта на срок последнего освидетельствования. Обратитесь к председателю ОСИ с запросом о статусе договора.",
+      escalate:"Срок истёк > 30 дней → хаузмастер уведомляет ОСИ письменно. Предписание о запрете эксплуатации → лифт останавливается до устранения.",
+      source:"Том IV · LIFT-DEF-003 · Секция L.1"
+    },
+    "YARD-DEF-001": {
+      title:"Разрушение асфальтового покрытия двора и проездов",
+      severity:"L1/L2", capex:true,
+      codes:["YARD-L1-001","YARD-L2-001"],
+      desc:"Выбоины, трещины, просадки асфальтового или тротуарного покрытия на придомовой территории. Источник травм для пешеходов и повреждения автомобилей. При крупных просадках — признак нарушения подземных коммуникаций.",
+      signs:["Выбоины глубиной > 5 см на проезде","Сеть трещин по тротуарному покрытию","Просадка асфальта над коммуникациями (трубы, кабели)","Лужи, не уходящие в течение часа после дождя"],
+      causes:["Циклическое замерзание воды в трещинах покрытия","Нагрузка от тяжёлого транспорта сверх расчётной","Просадка грунта при нарушении подземных коммуникаций","Исчерпание срока службы покрытия (8–12 лет)"],
+      action:"Отметьте опасные выбоины временными знаками (конус, яркая маркировка). Сообщите хаузмастеру. Снимите на фото с размерным предметом для CAPEX-оценки.",
+      escalate:"Просадка > 15 см над проездом → L2, ограничение проезда. Воронка над трубой → L3, проверка коммуникаций.",
+      source:"Том IV · YARD-DEF-001 · Секция Y.1"
+    },
+    "YARD-DEF-002": {
+      title:"Неисправность дворового освещения",
+      severity:"L2", capex:false,
+      codes:["YARD-L2-001","YARD-L1-003"],
+      desc:"Отсутствие или недостаточный уровень освещения на придомовой территории. Угроза травматизма в ночное время, снижение безопасности и ощущения защищённости жителей.",
+      signs:["Один или несколько фонарей не горят в ночное время","Освещение включается не вовремя (фотореле или таймер сбит)","Видимые повреждения плафона или опоры фонаря","Тёмная зона у входа в подъезд или на парковке"],
+      causes:["Перегоревшая лампа или LED-модуль","Неисправность фотореле или таймера включения","Обрыв кабеля питания (чаще — при земляных работах)","Вандализм (разбитый плафон)"],
+      action:"Сообщите хаузмастеру с указанием номера фонаря (если есть нумерация). Не пытайтесь менять лампы на уличных опорах самостоятельно.",
+      escalate:"Вся территория без освещения ночью → L2, устранение в течение суток. Упавшая опора → L3: ограждение + 112.",
+      source:"Том IV · YARD-DEF-002 · Секция Y.2"
+    },
+    "YARD-DEF-003": {
+      title:"Повреждение оборудования детской площадки",
+      severity:"L2/L3", capex:true,
+      codes:["YARD-L2-002","YARD-L3-001"],
+      desc:"Нарушение конструктивной целостности элементов детской площадки — источник прямой травмоопасности для детей. Относится к высокоприоритетным дефектам независимо от уровня severity.",
+      signs:["Сломанный или расшатанный элемент качели, горки, карусели","Острые края, гвозди, торчащие болты на оборудовании","Расслоение или гниение деревянных элементов","Просадка основания под оборудованием"],
+      causes:["Вандализм или механическое повреждение","Деградация покрытия (дерево, металл) при отсутствии обслуживания","Превышение срока эксплуатации элементов (5–10 лет)"],
+      action:"Немедленно ограничьте доступ детей к опасному элементу — повесьте лентой или выведите из строя временным способом. Сообщите хаузмастеру немедленно.",
+      escalate:"Острые части + доступ детей → L3, ограждение в течение 2 ч. Травма → 103 + 112 + уведомление ОСИ.",
+      source:"Том IV · YARD-DEF-003 · Секция Y.3"
+    },
+    "ROOF-DEF-CAPEX": {
+      title:"Повторная протечка как CAPEX-сигнал",
+      severity:"L2→CAPEX", capex:true,
+      codes:["ROOF-L2-001","ROOF-L2-007"],
+      desc:"Если один и тот же код дефекта повторяется 3+ раза за сезон — это системная проблема, а не случайный дефект. Точечный ремонт перестаёт быть экономически целесообразным.",
+      signs:["Тот же симптом (то же место) возвращается после ремонта","История заявок показывает 3+ вызова с одним кодом за 12 мес.","Подрядчик выполняет «заплату» — и через 1–2 месяца снова течёт"],
+      causes:["Исчерпание ресурса кровельного покрытия (> 15–20 лет)","Системное нарушение кровельного пирога","Накопленное намокание утеплителя"],
+      action:"Хаузмастер собирает историю заявок по компоненту и передаёт CAPEX-заключение председателю ОСИ. Решение принимает ОСИ, не хаузмастер.",
+      escalate:"3+ повтора за сезон → Capital Quest: оценка + проектирование → решение на собрании собственников.",
+      source:"Том IV · KU-ROOF-010 · Секции 9, 13 Corpus"
+    }
+  };
+
+  /* ============================================================
+     CHECKLISTS — чек-листы осмотра (Том III, раздел 3.A)
+     ============================================================ */
+  var CHECKLISTS = {
+    ROOF: [
+      {text:"Воронки: проходимость, нет засора / льда. Сток свободен.", code:"ROOF-L2-004"},
+      {text:"Примыкания к парапетам: герметик цел. Нет трещин, нет отслоений.", code:"ROOF-L2-007"},
+      {text:"Поле кровли: нет вздутий, нет разрывов. Простукивание, нет стоячей воды.", code:"ROOF-L2-002"},
+      {text:"Парапетный металл: не оторван, нет ржавчины. Плотно прилегает.", code:"ROOF-L2-003"},
+      {text:"Шахты и вентканалы: примыкания герметичны. Нет подтёков, фартуки целы.", code:"ROOF-L2-007"},
+      {text:"Снеговая нагрузка (зима): в норме. До 30 см при нормальной плотности.", code:"ROOF-L2-006"}
+    ],
+    BASE: [
+      {text:"Вода на полу: нет стоячей воды. Пол сухой или незначительный конденсат.", code:"BASE-L2-001"},
+      {text:"Запах при входе: нет газа, нет резкой сырости. Нейтральный запах.", code:"BASE-L3-002"},
+      {text:"Трубопроводы: коррозия не выше стадии 2. Нет каверн, нет течей.", code:"BASE-L2-003"},
+      {text:"Изоляция трубопроводов ГВС / отопления: цела. Нет разрывов.", code:"BASE-L2-005"},
+      {text:"Запорная арматура на вводах: работает. Маховик поворачивается, нет подтёков.", code:"BASE-L1-004"},
+      {text:"Плесень на стенах: нет или стадия 1. Нет очагов > 0,5 кв.м.", code:"BASE-L1-006"}
+    ],
+    HEAT: [
+      {text:"Давление на манометрах ИТП: в норме по договору теплоснабжения.", code:"HEAT-L2-003"},
+      {text:"Температура на ИТП: подача > обратка на 15–30°C (сезонная норма).", code:"HEAT-L2-001"},
+      {text:"Грязевик ИТП: нет засора. Разница давлений до/после < 0,5 бар.", code:"HEAT-L1-007"}
+    ],
+    WATR: [
+      {text:"Давление ХВС: манометр в норме. Нет падения давления на вводном узле.", code:"WATR-L2-001"},
+      {text:"Фильтр-грязевик: без засора (проверка перепада давления).", code:"WATR-L1-001"},
+      {text:"Стояки ХВС/ГВС: нет подтёков, нет солевых отложений под соединениями.", code:"WATR-L2-004"}
+    ],
+    ELEC: [
+      {text:"ВРУ: нет искрения, нет запаха горелого, все автоматы включены.", code:"ELEC-L2-002"},
+      {text:"Освещение МОП: все светильники работают на всех этажах.", code:"ELEC-L2-001"},
+      {text:"Этажные щитки: дверцы не горячие, нет запаха горелого.", code:"ELEC-L2-006"}
+    ]
   };
 
   var SYMPTOM_LABELS = { ceiling:"Пятно на потолке", cold:"Холодная квартира", smell:"Запах в подвале", spark:"Искрение в щитке", water:"Вода в подвале", crack:"Трещина на фасаде" };
@@ -2095,7 +2530,30 @@
       return '<div class="route-step"><span class="rk">' + (labels[i] || "") + '</span><span>' + step + '</span></div>';
     }).join("") + '</div>';
 
-    // detail panel
+    // Checklist block
+    var clHtml = "";
+    if(CHECKLISTS[code] && CHECKLISTS[code].length){
+      clHtml = '<div class="checklist-block">' +
+        '<span class="route-label">Чек-лист осмотра (' + CHECKLISTS[code].length + ' пунктов · Том III)</span>' +
+        CHECKLISTS[code].map(function(item){
+          return '<div class="cl-item"><span class="cl-code">' + item.code + '</span><span>' + item.text + '</span></div>';
+        }).join("") +
+        '</div>';
+    }
+
+    // SLA block
+    var slaHtml = "";
+    if(d.sla){
+      slaHtml = '<div style="margin-top:18px;">' +
+        '<span class="route-label">SLA реагирования (Том I · Гл. 1.4)</span>' +
+        '<div class="sla-row">' +
+          '<div class="sla-item"><span class="sla-lbl">L1 плановый</span><span class="sla-val">' + d.sla.l1 + '</span></div>' +
+          '<div class="sla-item"><span class="sla-lbl">L2 срочный</span><span class="sla-val">' + d.sla.l2 + '</span></div>' +
+          '<div class="sla-item"><span class="sla-lbl">L3 аварийный</span><span class="sla-val">' + d.sla.l3 + '</span></div>' +
+        '</div></div>';
+    }
+
+    // Re-render detail with checklist + SLA appended
     detail.innerHTML =
       '<span class="code-big">' + code + '</span>' +
       '<h3>' + d.name + '</h3>' +
@@ -2105,14 +2563,16 @@
         '<dt>Какой документ возникает</dt><dd>' + d.artifact + '</dd>' +
       '</dl>' +
       '<div class="domain-route"><span class="route-label">Domain Route</span>' + routeHtml + '</div>' +
+      clHtml +
+      slaHtml +
       '<div class="related-symptoms"><span class="route-label">Связанные симптомы</span>' + relHtml + '</div>' +
       (fromCrosslink ? '<p class="crosslink-note">↑ открыто автоматически по выбранному симптому</p>' : '');
 
-    // wire up "jump to symptom" chips
+    // Wire up jump-to-symptom chips
     detail.querySelectorAll("[data-jump-symptom]").forEach(function(chip){
       chip.addEventListener("click", function(){
         var key = chip.getAttribute("data-jump-symptom");
-        renderSymptom(key, true);
+        dispatch("SELECT_SYMPTOM", key);
         document.getElementById("symptoms").scrollIntoView({behavior:"smooth", block:"start"});
       });
     });
@@ -2121,45 +2581,117 @@
     setGlobalContext([code, d.route[0], d.route[1], d.route[2], d.route[4], d.route[6]]);
   }
 
+  /* ================================================================
+     КОММУТАТОР — единый dispatch всех интерактивных состояний.
+       dispatch("SELECT_DOMAIN", "ROOF") | ("SELECT_SYMPTOM", "ceiling") | ("SELECT_KU_DOMAIN", "HEAT")
+     House Map, KU-галерея и Context Panel всегда отражают одно состояние.
+     ================================================================ */
+  var STATE = { domain:null, symptom:null, kuDomain:"ROOF" };
+  var _dispatching = false;
+
+  function dispatch(action, payload){
+    if(_dispatching) return;
+    _dispatching = true;
+    try {
+      if(action === "SELECT_DOMAIN"){
+        STATE.domain = payload; STATE.symptom = null;
+        setActiveDomain(payload, false);
+        if(KU_DOMAINS[payload] && STATE.kuDomain !== payload){
+          STATE.kuDomain = payload; renderKUGallery(payload);
+        }
+      } else if(action === "SELECT_SYMPTOM"){
+        STATE.symptom = payload;
+        renderSymptom(payload, false);
+        var _s = SYMPTOMS[payload];
+        if(_s){
+          STATE.domain = _s.domain;
+          if(KU_DOMAINS[_s.domain] && STATE.kuDomain !== _s.domain){
+            STATE.kuDomain = _s.domain; renderKUGallery(_s.domain);
+          }
+        }
+      } else if(action === "SELECT_KU_DOMAIN"){
+        STATE.kuDomain = payload; renderKUGallery(payload);
+        if(DOMAINS[payload] && STATE.domain !== payload){
+          STATE.domain = payload; setActiveDomain(payload, false);
+        }
+      }
+    } finally { _dispatching = false; }
+  }
+
   if(grid){
     grid.addEventListener("click", function(e){
       var btn = e.target.closest(".domain-card");
-      if(btn) setActiveDomain(btn.getAttribute("data-domain"));
+      if(btn) dispatch("SELECT_DOMAIN", btn.getAttribute("data-domain"));
     });
   }
   markers.forEach(function(m){
-    m.addEventListener("click", function(){ setActiveDomain(m.getAttribute("data-domain")); });
+    m.addEventListener("click", function(){ dispatch("SELECT_DOMAIN", m.getAttribute("data-domain")); });
     m.addEventListener("keydown", function(e){
-      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); setActiveDomain(m.getAttribute("data-domain")); }
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); dispatch("SELECT_DOMAIN", m.getAttribute("data-domain")); }
     });
   });
+
+  /* ---------------- SCROLL TO TOP ---------------- */
+  var backTop = document.getElementById("back-top");
+  if(backTop){
+    window.addEventListener("scroll", function(){ backTop.classList.toggle("visible", window.scrollY > 400); }, {passive:true});
+    backTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  }
+
+  /* ---------------- ACADEMY: урок 1 ---------------- */
+  var respGrid = document.getElementById("resp-grid");
+  var respAnswer = document.getElementById("resp-answer");
+  if(respGrid && respAnswer){
+    respGrid.addEventListener("click", function(e){
+      var btn = e.target.closest(".resp-btn");
+      if(!btn) return;
+      var who = btn.getAttribute("data-who");
+      respGrid.querySelectorAll(".resp-btn").forEach(function(b){ b.classList.remove("osi","sobst"); });
+      btn.classList.add(who);
+      respAnswer.innerHTML = '<span class="who">' + (who === "osi" ? "✓ Ответственность: ОСИ (общее имущество МКД)" : "✓ Ответственность: Собственник (личное имущество)") + '</span>' + btn.getAttribute("data-explain");
+      respAnswer.className = "resp-answer show " + who;
+      setGlobalContext(["Academy · Урок 1", btn.textContent.trim(), who === "osi" ? "ОСИ" : "Собственник"]);
+    });
+  }
 
   /* ---------------- 2. SYMPTOM NAVIGATOR ---------------- */
   var SYMPTOMS = {
     ceiling: { domain:"ROOF", level:"l2", levelLabel:"L2 · требует внимания",
       title:"Пятно на потолке",
       action:"Сфотографируйте пятно и отметьте дату появления. Не вскрывайте потолок и не пытайтесь устранить причину самостоятельно.",
-      next:"Сообщите хаузмастеру или председателю ОСИ — нужен осмотр кровли и чердачного перекрытия. Это вопрос дома, а не вашей квартиры." },
+      next:"Сообщите хаузмастеру или председателю ОСИ — нужен осмотр кровли и чердачного перекрытия. Это вопрос дома, а не вашей квартиры.",
+      defRef:"ROOF-DEF-001",
+      sla:{response:"не позднее 24 ч",resolve:"7–14 дней"} },
     cold: { domain:"HEAT", level:"l2", levelLabel:"L2 · требует внимания",
       title:"Холодная квартира при горячем стояке",
       action:"Проверьте на ощупь, тёплый ли стояк в подъезде. Не разбирайте и не сливайте радиатор самостоятельно.",
-      next:"Это вопрос балансировки системы отопления всего дома, а не отдельной батареи — обратитесь к хаузмастеру." },
+      next:"Это вопрос балансировки системы отопления всего дома, а не отдельной батареи — обратитесь к хаузмастеру.",
+      defRef:"HEAT-DEF-001",
+      sla:{response:"не позднее 24 ч",resolve:"7–14 дней"} },
     smell: { domain:"BASE", level:"l3", levelLabel:"Зависит от типа запаха", redflag:true,
       title:"Запах в подвале",
-      action:"Если запах напоминает запах газа — не включайте свет, не пользуйтесь спичками или телефоном в подвале. Немедленно выйдите и сообщите аварийной газовой службе.",
-      next:"Если это запах сырости или канализации — сообщите хаузмастеру для планового осмотра подвала. Уровень внимания: L1–L2." },
+      action:"Если запах напоминает запах газа — не включайте свет, не пользуйтесь спичками или телефоном в подвале. Немедленно выйдите и сообщите аварийной газовой службе (104).",
+      next:"Если это запах сырости или канализации — сообщите хаузмастеру для планового осмотра подвала. Уровень внимания: L1–L2.",
+      defRef:"BASE-DEF-003",
+      sla:{response:"немедленно (при газе — 104)",resolve:"зависит от типа"} },
     spark: { domain:"ELEC", level:"l3", levelLabel:"L3 · аварийный, Red Flag", redflag:true,
       title:"Искрение в электрощитке",
       action:"Не открывайте щиток и не трогайте провода. Отойдите от щитка на безопасное расстояние.",
-      next:"Не входите в опасную зону. Сообщите ответственным аварийным службам немедленно. Документирование — после устранения угрозы." },
+      next:"Не входите в опасную зону. Вызовите 101 (пожарная) и 112. Сообщите хаузмастеру после выхода в безопасную зону.",
+      defRef:"ELEC-DEF-003",
+      sla:{response:"1–2 ч / вызов 101",resolve:"немедленно"} },
     water: { domain:"BASE", level:"l2", levelLabel:"L2 · требует внимания",
       title:"Вода в подвале",
       action:"Зафиксируйте уровень воды на фото, если это безопасно. Не входите в подвал при наличии оголённой проводки в воде.",
-      next:"Сообщите хаузмастеру — нужен осмотр ввода труб и дренажа." },
+      next:"Сообщите хаузмастеру — нужен осмотр ввода труб и дренажа.",
+      defRef:"BASE-DEF-001",
+      sla:{response:"не позднее 24 ч",resolve:"7–14 дней"} },
     crack: { domain:"FACD", level:"l1", levelLabel:"L1 · плановое наблюдение",
       title:"Трещина на фасаде",
       action:"Сфотографируйте трещину рядом с предметом известного размера (монета, ладонь) — это поможет оценить динамику.",
-      next:"Большинство трещин в межпанельных швах не аварийны, но требуют наблюдения. Сообщите хаузмастеру для оценки и плановой фиксации." }
+      next:"Большинство трещин в межпанельных швах не аварийны, но требуют наблюдения. Сообщите хаузмастеру для оценки и плановой фиксации.",
+      defRef:"FACD-DEF",
+      sla:{response:"5–10 рабочих дней",resolve:"до 30 дней"} }
   };
 
   var symBox = document.getElementById("symptom-answer");
@@ -2183,8 +2715,11 @@
       '<p class="safe-action">' + s.action + '</p>' +
       '<p>' + s.next + '</p>' +
       (s.redflag ? '<div class="redflag-note">Безопасность не обсуждается: там, где есть угроза жизни, действие предшествует анализу.</div>' : '') +
-      '<p class="crosslink-note">→ соответствующий домен <strong>' + s.domain + '</strong> открыт в разделе «Дом как система» выше.</p>';
+      '<p><button type="button" class="btn btn-ghost-light sym-house-btn" style="padding:7px 14px;font-size:13px;margin-top:6px;">↑ Domain Route: ' + s.domain + ' →</button></p>' +
+      (s.sla ? '<div class="sla-row" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(248,245,239,.15)"><div class="sla-item"><span class="sla-lbl">Выезд хаузмастера</span><span class="sla-val">' + s.sla.response + '</span></div><div class="sla-item"><span class="sla-lbl">Устранение</span><span class="sla-val">' + s.sla.resolve + '</span></div></div>' : '');
     symBox.classList.add("show");
+    var houseBtn = symBox.querySelector(".sym-house-btn");
+    if(houseBtn){ houseBtn.addEventListener("click", function(){ document.getElementById("house").scrollIntoView({behavior:"smooth", block:"start"}); }); }
 
     // cross-link: highlight the related domain in House Map (without forcing a scroll)
     setActiveDomain(s.domain, !fromCrosslink);
@@ -2193,7 +2728,7 @@
   if(symButtons){
     symButtons.addEventListener("click", function(e){
       var btn = e.target.closest(".symptom-btn");
-      if(btn) renderSymptom(btn.getAttribute("data-symptom"));
+      if(btn) dispatch("SELECT_SYMPTOM", btn.getAttribute("data-symptom"));
     });
   }
 
@@ -2227,7 +2762,7 @@
       b.setAttribute("aria-expanded", isActive ? "true" : "false");
     });
     aiBox.innerHTML =
-      '<span class="card-kind">Помощник по дому</span>' +
+      '<span class="card-kind">AI Stewardship Guide</span>' +
       '<h4>«' + g.label + '»</h4>' +
       '<dl>' +
         '<dt>Space</dt><dd>' + g.space + '</dd>' +
@@ -2240,7 +2775,7 @@
     var actionBtn = document.getElementById("ai-next-action");
     if(actionBtn){
       actionBtn.addEventListener("click", function(){
-        if(g.domain) setActiveDomain(g.domain);
+        if(g.domain) dispatch("SELECT_DOMAIN", g.domain);
         var target = document.getElementById(g.action);
         if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
       });
@@ -2256,21 +2791,159 @@
     });
   }
 
+
+  /* ---------------- KU GALLERY (domain-switchable) ----------------
+     Карточки рендерятся из KU_DOMAINS + DEFECTS. Новый домен = новая запись в KU_DOMAINS. */
+  var KU_DOMAINS = {
+    ROOF: [
+      { def:"ROOF-DEF-001", symptom:"Пятно на потолке верхнего этажа", codes:"ROOF-L2-001 / ROOF-L2-007", sections:"5, 6, 8, 10", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-005", symptom:"Наледь и сосульки на карнизе", codes:"ROOF-L2-003", sections:"5, 6, 11", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-004", symptom:"Стоячая вода на кровле более 48 ч", codes:"ROOF-L2-005", sections:"5, 6, 8", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-004", symptom:"Засор воронки водостока", codes:"ROOF-L2-004", sections:"5, 6, 10", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-002", symptom:"Разрыв рулонного покрытия", codes:"ROOF-L2-002", sections:"5, 6, 8", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-003", symptom:"Мокрый утеплитель / чердак", codes:"ROOF-L2-006", sections:"5, 6, 8", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ROOF-DEF-001", symptom:"Нарушение примыкания к парапету", codes:"ROOF-L2-007", sections:"5, 6, 9", status:"prototype", statusLabel:"В работе" },
+    { def:"ROOF-DEF-005", symptom:"Повреждённое ограждение кровли", codes:"ROOF-L2-008", sections:"5, 6, 11", status:"prototype", statusLabel:"В работе" },
+    { def:"ROOF-DEF-004", symptom:"Неисправный люк выхода на кровлю", codes:"ROOF-L2-009", sections:"5, 6, 10", status:"placeholder", statusLabel:"Позже" },
+    { def:"ROOF-DEF-CAPEX", symptom:"Повторная протечка (3+ эпизода за сезон)", codes:"Risk → CAPEX", sections:"9, 13", status:"future-module", statusLabel:"CAPEX-сигнал" }
+    ],
+    BASE: [
+      { def:"BASE-DEF-001", symptom:"Стоячая вода / подтопление подвала", codes:"BASE-L2-001 / BASE-L2-007", sections:"B.1–B.5", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"BASE-DEF-002", symptom:"Ржавчина, вздутия, каверны на трубах", codes:"BASE-L2-003 / BASE-L2-004", sections:"B.3", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"BASE-DEF-003", symptom:"Плесень и запах сырости в подвале", codes:"BASE-L2-002 / BASE-L1-006", sections:"B.0", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"BASE-DEF-004", symptom:"Высолы и влажные пятна на фундаменте", codes:"BASE-L1-003 / BASE-L2-007", sections:"B.0", status:"prototype", statusLabel:"В работе" }
+    ],
+    HEAT: [
+      { def:"HEAT-DEF-001", symptom:"Холодный радиатор / недогрев стояка", codes:"HEAT-L2-001 / HEAT-L2-002", sections:"H.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"HEAT-DEF-002", symptom:"Капли и подтёки на тепловом узле / стояке", codes:"HEAT-L2-003 / HEAT-L2-004", sections:"H.0", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"HEAT-DEF-003", symptom:"Полное отключение теплоснабжения МКД", codes:"HEAT-L3-001", sections:"H.0", status:"prototype", statusLabel:"L3 · Аварийный" }
+    ],
+    WATR: [
+      { def:"WATR-DEF-001", symptom:"Слабый напор ХВС во всём доме", codes:"WATR-L1-001 / WATR-L2-001", sections:"W.3", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"WATR-DEF-002", symptom:"ГВС холодная или еле тёплая", codes:"WATR-L2-002 / WATR-L2-003", sections:"W.0", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"WATR-DEF-003", symptom:"Капли / прорыв стояка ХВС или ГВС", codes:"WATR-L2-004 / WATR-L3-001", sections:"W.0", status:"prototype", statusLabel:"L2/L3 · Ожоговая угроза" }
+    ],
+    ELEC: [
+      { def:"ELEC-DEF-001", symptom:"Тёмные этажи — нет освещения МОП", codes:"ELEC-L2-001 / ELEC-L2-003", sections:"E.1", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ELEC-DEF-002", symptom:"Горячая дверца щитка или запах горелого", codes:"ELEC-L2-002 / ELEC-L2-006", sections:"E.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"ELEC-DEF-003", symptom:"Дым, искры у электрооборудования", codes:"ELEC-L3-001 / ELEC-L3-002", sections:"E.4", status:"prototype", statusLabel:"L3 · RED FLAG · 101" }
+    ],
+    SEWR: [
+      { def:"SEWR-DEF-001", symptom:"Запах канализации в подъезде или квартире", codes:"SEWR-L2-001 / SEWR-L1-003", sections:"S.1", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"SEWR-DEF-002", symptom:"Засор стояка — медленный слив в нескольких квартирах", codes:"SEWR-L2-002 / SEWR-L2-004", sections:"S.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"SEWR-DEF-003", symptom:"Протечка лежака или засор ревизии в подвале", codes:"SEWR-L2-003 / SEWR-L1-005", sections:"S.0", status:"prototype", statusLabel:"В работе" }
+    ],
+    FACD: [
+      { def:"FACD-DEF-001", symptom:"Трещина в межпанельном шве", codes:"FACD-L1-001 / FACD-L2-001", sections:"F.1", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"FACD-DEF-002", symptom:"Отслоение фасадной облицовки или плитки", codes:"FACD-L2-002 / FACD-L3-001", sections:"F.2", status:"stable", statusLabel:"L3 · Оцепление" },
+    { def:"FACD-DEF-003", symptom:"Разрушение балконной плиты или козырька", codes:"FACD-L2-003 / FACD-L3-002", sections:"F.0", status:"prototype", statusLabel:"L3 · RED FLAG" }
+    ],
+    CMNA: [
+      { def:"CMNA-DEF-001", symptom:"Неисправный доводчик или замок двери подъезда", codes:"CMNA-L1-001 / CMNA-L1-002", sections:"C.1", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"CMNA-DEF-002", symptom:"Разбитое окно на лестничной клетке", codes:"CMNA-L2-001 / CMNA-L1-004", sections:"C.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"CMNA-DEF-003", symptom:"Промерзание МОП — t° подъезда ниже нормы", codes:"CMNA-L1-003 / CMNA-L2-002", sections:"C.3", status:"prototype", statusLabel:"В работе" }
+    ],
+    LIFT: [
+      { def:"LIFT-DEF-001", symptom:"Застревание кабины лифта между этажами", codes:"LIFT-L3-001 / LIFT-L2-003", sections:"L.3", status:"stable", statusLabel:"L3 · Аварийный" },
+    { def:"LIFT-DEF-002", symptom:"Двери лифта не открываются или не закрываются", codes:"LIFT-L2-001 / LIFT-L2-002", sections:"L.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"LIFT-DEF-003", symptom:"Просрочка технического освидетельствования", codes:"LIFT-L1-001 / LIFT-L2-005", sections:"L.1", status:"prototype", statusLabel:"Контроль документов" }
+    ],
+    YARD: [
+      { def:"YARD-DEF-001", symptom:"Выбоины и просадки асфальта во дворе", codes:"YARD-L1-001 / YARD-L2-001", sections:"Y.1", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"YARD-DEF-002", symptom:"Не работает дворовое освещение", codes:"YARD-L2-001 / YARD-L1-003", sections:"Y.2", status:"stable", statusLabel:"Готово для ролика" },
+    { def:"YARD-DEF-003", symptom:"Повреждение оборудования детской площадки", codes:"YARD-L2-002 / YARD-L3-001", sections:"Y.3", status:"prototype", statusLabel:"L2/L3 · Травмоопасно" }
+    ]
+  };
+
+  var kuGallery = document.getElementById("ku-gallery");
+  var defPanel  = document.getElementById("def-panel");
+  var kuTabBtns = document.querySelectorAll(".ku-tab");
+  var kuDomainMeta = document.getElementById("ku-domain-meta");
+
+  function renderKUGallery(domain){
+    var units = KU_DOMAINS[domain], dom = DOMAINS[domain];
+    if(!units || !dom || !kuGallery) return;
+    var clCount = CHECKLISTS[domain] ? CHECKLISTS[domain].length : 0;
+    if(kuDomainMeta) kuDomainMeta.textContent = domain + " · " + dom.name + " · " + units.length + " knowledge units" +
+      (clCount ? " · чек-лист: " + clCount + " п." : "") + (dom.sla ? " · SLA L2: " + dom.sla.l2 : "");
+    kuGallery.innerHTML = "";
+    if(defPanel) defPanel.classList.remove("show");
+    units.forEach(function(ku, i){
+      var d = DEFECTS[ku.def];
+      var num = String(i + 1).padStart(3, "0");
+      var sev = d ? d.severity : "—";
+      var sevClass = sev.indexOf("L3") >= 0 ? "l3" : "l2";
+      var isCapexSignal = /CAPEX$/.test(ku.def);
+      var capexPill = (d && d.capex && !isCapexSignal) ? ' <span style="font-family:var(--font-mono);font-size:10px;background:rgba(217,165,60,.16);color:#8a6212;padding:2px 7px;border-radius:999px;">CAPEX</span>' : "";
+      var card = document.createElement("div");
+      card.className = "gallery-card case-card ku-btn";
+      card.setAttribute("role", "listitem");
+      card.setAttribute("data-def", ku.def);
+      card.setAttribute("tabindex", "0");
+      card.title = "Нажмите — откроется карточка дефекта";
+      card.innerHTML =
+        '<div class="gc-head"><h4>KU-' + domain + '-' + num + '</h4>' +
+          (isCapexSignal ? '<span class="status-badge future-module">CAPEX-сигнал</span>' : '<span class="pill ' + sevClass + '">' + sev + '</span>' + capexPill) +
+        '</div>' +
+        '<p class="gc-row"><b>Симптом</b>' + ku.symptom + '</p>' +
+        '<p class="gc-row"><b>Вероятный дефект</b>' + ku.codes + '</p>' +
+        (d ? '<p class="gc-example">Первое безопасное действие: ' + d.action.split(". ")[0].replace(/\.$/, "") + '</p>' : '') +
+        '<p class="gc-row"><b>Источник</b>Секции ' + ku.sections + '</p>' +
+        '<span class="status-badge ' + ku.status + '">' + ku.statusLabel + '</span>' +
+        '<span style="display:block;margin-top:8px;font-size:11.5px;color:var(--deep-blue);">нажмите — карточка дефекта ↓</span>';
+      kuGallery.appendChild(card);
+    });
+    kuTabBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ku-domain") === domain); });
+  }
+
+  if(kuGallery && defPanel){
+    kuGallery.addEventListener("click", function(e){
+      var card = e.target.closest(".ku-btn");
+      if(!card) return;
+      var defKey = card.getAttribute("data-def");
+      var d = DEFECTS[defKey];
+      if(!d) return;
+      kuGallery.querySelectorAll(".ku-btn").forEach(function(c){ c.classList.remove("ku-active"); });
+      card.classList.add("ku-active");
+      var capexNote = d.capex ? '<span style="font-family:var(--font-mono);font-size:10px;background:rgba(217,165,60,.16);color:#8a6212;padding:2px 8px;border-radius:999px;margin-left:6px;">CAPEX-сигнал</span>' : "";
+      defPanel.innerHTML =
+        '<span class="card-kind">Дефект · ' + defKey + ' · Том IV</span>' +
+        '<h4>' + d.title + '<span class="severity-badge ' + (d.severity.indexOf("L3") >= 0 ? "l3" : "l2") + '">' + d.severity + '</span>' + capexNote + '</h4>' +
+        '<div class="def-row"><b>Описание</b>' + d.desc + '</div>' +
+        '<div class="def-row"><b>Признаки</b><ul>' + d.signs.map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ul></div>' +
+        '<div class="def-row"><b>Причины</b><ul>' + d.causes.map(function(c){ return '<li>'+c+'</li>'; }).join('') + '</ul></div>' +
+        '<div class="def-row"><b>Первое безопасное действие</b>' + d.action + '</div>' +
+        '<div class="def-row"><b>Когда повышать severity</b>' + d.escalate + '</div>' +
+        '<div class="def-source">' + d.source + (d.codes ? ' · Коды заявок: ' + d.codes.join(', ') : '') + '</div>';
+      defPanel.classList.add("show");
+      defPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+      setGlobalContext(["Дефект: " + d.title, d.severity, d.action]);
+    });
+    kuGallery.addEventListener("keydown", function(e){
+      var card = e.target.closest(".ku-btn");
+      if(card && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); card.click(); }
+    });
+  }
+  kuTabBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ dispatch("SELECT_KU_DOMAIN", btn.getAttribute("data-ku-domain")); });
+  });
+  renderKUGallery("ROOF");
+
   /* ---------------- 2C. LIVING KNOWLEDGE GRAPH PREVIEW ---------------- */
   var KG_NODES = {
-    building:  { name:"Дом", en:"Building",   meaning:"Сам многоквартирный дом — верхняя сущность, к которой привязано всё остальное.", example:"Конкретный дом по конкретному адресу в Семее.", where:"Hero-схема, House Map." },
-    domain:    { name:"Система дома", en:"Domain",     meaning:"Одна из десяти инженерных систем дома.", example:"ROOF, HEAT, ELEC и ещё семь доменов.", where:"House Map, Domain Route." },
-    system:    { name:"Подсистема", en:"System",     meaning:"Конкретная подсистема внутри домена.", example:"Внутри HEAT — контур ИТП и контур стояков.", where:"Ontology (внутренний слой, на портале не детализируется)." },
-    component: { name:"Элемент", en:"Component",  meaning:"Физический элемент, который может выйти из строя.", example:"Воронка водостока, секция радиатора, доводчик двери.", where:"Чек-лист осмотра внутри Domain Route." },
-    condition: { name:"Состояние", en:"Condition",  meaning:"Текущее состояние компонента — изношен, исправен, под наблюдением.", example:"«Уплотнитель шва частично разрушен».", where:"Внутреннее поле акта осмотра." },
-    symptom:   { name:"Симптом", en:"Symptom",    meaning:"То, что замечает житель — ещё не диагноз.", example:"Пятно на потолке, запах в подвале, искрение.", where:"Symptom Navigator." },
-    defect:    { name:"Дефект", en:"Defect",     meaning:"Подтверждённая хаузмастером причина симптома, с уровнем серьёзности.", example:"ROOF-L2: протечка примыкания после снеготаяния.", where:"Domain Route — шаг после Checklist." },
-    inspection:{ name:"Осмотр", en:"Inspection", meaning:"Сам визит и проверка по стандартному маршруту.", example:"Плановый сезонный осмотр кровли.", where:"Domain Route, HBOS Behavioral Loop." },
-    evidence:  { name:"Подтверждение", en:"Evidence",   meaning:"Фото, замер или другое подтверждение находки.", example:"Фото протечки с привязкой к дате и месту.", where:"Commons → Latest Cases." },
-    act:       { name:"Акт", en:"Act",        meaning:"Формальный документ, фиксирующий результат осмотра.", example:"Акт осмотра кровли №…", where:"Domain Route, Role Cards (Хаузмастер)." },
-    risk:      { name:"Риск", en:"Risk",      meaning:"Оценка вероятности и тяжести последствий, если не вмешаться.", example:"Третья протечка за сезон → сигнал на CAPEX.", where:"Commons → SOP Update." },
-    capex:     { name:"Капитальное решение", en:"CAPEX",      meaning:"Решение о капитальном вложении в обновление дома.", example:"Замена участка кровельного покрытия.", where:"Charter, принцип «Капитализация»." },
-    value:     { name:"Стоимость", en:"Value",     meaning:"Эффект для стоимости дома и квартиры — то, ради чего работает весь граф.", example:"Сохранённая стоимость квартиры после своевременного ремонта.", where:"Hero, Final CTA." }
+    building:  { name:"Building",   meaning:"Сам многоквартирный дом — верхняя сущность, к которой привязано всё остальное.", example:"Конкретный дом по конкретному адресу в Семее.", where:"Hero-схема, House Map." },
+    domain:    { name:"Domain",     meaning:"Одна из десяти инженерных систем дома.", example:"ROOF, HEAT, ELEC и ещё семь доменов.", where:"House Map, Domain Route." },
+    system:    { name:"System",     meaning:"Конкретная подсистема внутри домена.", example:"Внутри HEAT — контур ИТП и контур стояков.", where:"Ontology (внутренний слой, на портале не детализируется)." },
+    component: { name:"Component",  meaning:"Физический элемент, который может выйти из строя.", example:"Воронка водостока, секция радиатора, доводчик двери.", where:"Чек-лист осмотра внутри Domain Route." },
+    condition: { name:"Condition",  meaning:"Текущее состояние компонента — изношен, исправен, под наблюдением.", example:"«Уплотнитель шва частично разрушен».", where:"Внутреннее поле акта осмотра." },
+    symptom:   { name:"Symptom",    meaning:"То, что замечает житель — ещё не диагноз.", example:"Пятно на потолке, запах в подвале, искрение.", where:"Symptom Navigator." },
+    defect:    { name:"Defect",     meaning:"Подтверждённая хаузмастером причина симптома, с уровнем серьёзности.", example:"ROOF-L2: протечка примыкания после снеготаяния.", where:"Domain Route — шаг после Checklist." },
+    inspection:{ name:"Inspection", meaning:"Сам визит и проверка по стандартному маршруту.", example:"Плановый сезонный осмотр кровли.", where:"Domain Route, HBOS Behavioral Loop." },
+    evidence:  { name:"Evidence",   meaning:"Фото, замер или другое подтверждение находки.", example:"Фото протечки с привязкой к дате и месту.", where:"Commons → Latest Cases." },
+    act:       { name:"Act",        meaning:"Формальный документ, фиксирующий результат осмотра.", example:"Акт осмотра кровли №…", where:"Domain Route, Role Cards (Хаузмастер)." },
+    risk:      { name:"Risk",       meaning:"Оценка вероятности и тяжести последствий, если не вмешаться.", example:"Третья протечка за сезон → сигнал на CAPEX.", where:"Commons → SOP Update." },
+    capex:     { name:"CAPEX",      meaning:"Решение о капитальном вложении в обновление дома.", example:"Замена участка кровельного покрытия.", where:"Charter, принцип «Капитализация»." },
+    value:     { name:"Value",      meaning:"Эффект для стоимости дома и квартиры — то, ради чего работает весь граф.", example:"Сохранённая стоимость квартиры после своевременного ремонта.", where:"Hero, Final CTA." }
   };
   var KG_ORDER = ["building","domain","system","component","condition","symptom","defect","inspection","evidence","act","risk","capex","value"];
 
@@ -2288,7 +2961,7 @@
     var idx = KG_ORDER.indexOf(key);
     kgBox.innerHTML =
       '<span class="card-kind">Узел ' + (idx+1) + ' из 13</span>' +
-      '<h4>' + n.name + ' <small style="opacity:.5;font-weight:400;font-size:13px;">(' + n.en + ')</small></h4>' +
+      '<h4>' + n.name + '</h4>' +
       '<div class="kg-row"><b>Простыми словами</b>' + n.meaning + '</div>' +
       '<div class="kg-row"><b>Пример</b>' + n.example + '</div>' +
       '<div class="kg-row"><b>Где встречается на портале</b>' + n.where + '</div>';
@@ -2353,15 +3026,20 @@
 
   /* ---------------- 3. NAV ACTIVE STATE + SCROLL REVEAL (also acts as INIT) ---------------- */
   var navLinks = document.querySelectorAll("#primary-nav a");
-  var sections = Array.prototype.map.call(navLinks, function(a){
-    return document.querySelector(a.getAttribute("href"));
-  }).filter(Boolean);
+  var sectionGroup = {
+    "stewardship":"#stewardship","journey":"#stewardship",
+    "house":"#house","roles":"#house",
+    "symptoms":"#symptoms","ai-guide":"#symptoms",
+    "graph":"#academy","roof-mvp":"#academy","library":"#academy","academy":"#academy","media":"#academy",
+    "commons":"#commons","partners":"#commons"
+  };
+  var sections = Object.keys(sectionGroup).map(function(id){ return document.getElementById(id); }).filter(Boolean);
 
   if("IntersectionObserver" in window){
     var navObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if(entry.isIntersecting){
-          var id = "#" + entry.target.id;
+          var id = sectionGroup[entry.target.id];
           navLinks.forEach(function(a){
             a.classList.toggle("active", a.getAttribute("href") === id);
           });
